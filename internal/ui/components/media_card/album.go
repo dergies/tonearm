@@ -19,3 +19,13 @@ func NewAlbum(album tonearm.Album) schwifty.Button {
 		album.Cover(172),
 	).ActionName("win.route.album").ActionTargetValue(glib.NewVariantString(album.ID()))
 }
+
+func NewAlbumExplore(albumId string, title string, subtitle string, imageUrl string) schwifty.Button {
+	return Card(
+		title,
+		VStack(
+			SubTitle(subtitle).Lines(2),
+		),
+		tonearm.NewURLCover("", imageUrl),
+	).ActionName("win.route.album").ActionTargetValue(glib.NewVariantString(albumId))
+}

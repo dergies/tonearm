@@ -22,6 +22,8 @@ const (
 type ItemType string
 
 const (
+	ItemTypeAlbum         ItemType = "ALBUM"
+	ItemTypeExternalUrl   ItemType = "EXTURL"
 	ItemTypePlaylist      ItemType = "PLAYLIST"
 	ItemTypeCategoryPages ItemType = "CATEGORY_PAGES"
 )

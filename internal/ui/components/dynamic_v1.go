@@ -33,6 +33,12 @@ func ForModule(module v1.Module) schwifty.BaseWidgetable {
 			} else if item.Type == v1.ItemTypePlaylist {
 				list.Append(media_card.NewMixGeneric(item.ArtifactID, item.ShortHeader, item.ShortSubHeader, tidalapi.ImageURLWithSize(item.ImageID, 550, 400)))
 				continue
+			} else if item.Type == v1.ItemTypeAlbum {
+				list.Append(media_card.NewAlbumExplore(item.ArtifactID, item.ShortHeader, item.ShortSubHeader, tidalapi.ImageURLWithSize(item.ImageID, 550, 400)))
+				continue
+			} else if item.Type == v1.ItemTypeExternalUrl {
+				list.Append(media_card.NewDeeplinkExplore(item.ArtifactID, item.ShortHeader, item.ShortSubHeader, tidalapi.ImageURLWithSize(item.ImageID, 550, 400), true))
+				continue
 			} else {
 				list.Append(HStack(
 					Label("Unsupported\n"+string(item.Type)).
