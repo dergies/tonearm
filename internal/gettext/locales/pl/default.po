@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-26-g6264155\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Łukasz Horodecki <lukasz@horodecki.net>\n"
 "Language-Team: Polish <https://translate.codeberg.org/projects/tonearm/"
@@ -665,9 +665,6 @@ msgstr "Przełącz panel boczny"
 msgid "Track"
 msgstr "Utwór"
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "Utwór niedostępny w streamingu, przeskakuję do następnego utworu"
-
 msgid "Tracks"
 msgstr "Utwory"
 
@@ -726,6 +723,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Łukasz Horodecki https://horodecki.net"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "Utwór niedostępny w streamingu, przeskakuję do następnego utworu"
 
 #~ msgid ""
 #~ "Allow Tonearm to temporarily store images on the file system to improve "

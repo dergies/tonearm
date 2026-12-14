@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-03-10 07:50+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: Czech <https://translate.codeberg.org/projects/tonearm/"
@@ -655,9 +655,6 @@ msgstr "Přepnout postranní panel"
 msgid "Track"
 msgstr "Skladba"
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "Skladba není k dispozici pro streamování, přechod na další skladbu"
-
 msgid "Tracks"
 msgstr "Skladby"
 
@@ -717,6 +714,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "překladatel-kredity"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "Skladba není k dispozici pro streamování, přechod na další skladbu"
 
 #~ msgid ""
 #~ "Allow Tonearm to temporarily store images on the file system to improve "

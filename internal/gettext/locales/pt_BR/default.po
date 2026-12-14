@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Gustavo Fernandes <marshall570@noreply.codeberg.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.codeberg.org/projects/"
@@ -663,9 +663,6 @@ msgstr "Alternar painel lateral"
 msgid "Track"
 msgstr "Faixa"
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "Faixa indisponível, avançando para a próxima"
-
 msgid "Tracks"
 msgstr "Faixas"
 
@@ -726,6 +723,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Créditos da tradução"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "Faixa indisponível, avançando para a próxima"
 
 #~ msgid ""
 #~ "Allow Tonearm to temporarily store images on the file system to improve "
