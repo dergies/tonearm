@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
 "Language-Team: Estonian <https://translate.codeberg.org/projects/tonearm/"
@@ -664,9 +664,6 @@ msgstr "Lülita külgpaan sisse/välja"
 msgid "Track"
 msgstr "Lugu"
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "Lugu pole voogedastuseks saadaval, lähen järgmise loo juurde"
-
 msgid "Tracks"
 msgstr "Lood"
 
@@ -727,6 +724,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Priit Jõerüüt 2026"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "Lugu pole voogedastuseks saadaval, lähen järgmise loo juurde"
 
 #~ msgid ""
 #~ "Allow Tonearm to temporarily store images on the file system to improve "

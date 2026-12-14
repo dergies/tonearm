@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-02-12 16:42+0000\n"
 "Last-Translator: Poesty Li <poesty7450@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
@@ -636,9 +636,6 @@ msgstr "切换侧边栏"
 msgid "Track"
 msgstr ""
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "曲目无法流式播放，正在跳至下一曲目"
-
 msgid "Tracks"
 msgstr "曲目"
 
@@ -695,6 +692,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Poesty Li"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "曲目无法流式播放，正在跳至下一曲目"
 
 #~ msgid "Copied artist URL to clipboard"
 #~ msgstr "已将艺术家 URL 复制到剪贴板"

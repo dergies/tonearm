@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-12-g1ce38cd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: 2026-08-11 02:56+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/tonearm/"
@@ -670,9 +670,6 @@ msgstr "Afficher/Masquer le panneau latéral"
 msgid "Track"
 msgstr "Morceau"
 
-msgid "Track not available for streaming, skipping to next track"
-msgstr "Morceau non disponible au streaming, passage au suivant"
-
 msgid "Tracks"
 msgstr "Morceaux"
 
@@ -735,6 +732,9 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Dråfølin Nattfløyen https://github.com/drafolin"
+
+#~ msgid "Track not available for streaming, skipping to next track"
+#~ msgstr "Morceau non disponible au streaming, passage au suivant"
 
 #~ msgid ""
 #~ "Allow Tonearm to temporarily store images on the file system to improve "
