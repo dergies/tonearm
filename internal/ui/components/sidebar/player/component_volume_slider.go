@@ -2,7 +2,9 @@ package player
 
 import (
 	"math"
+	"strconv"
 
+	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/player"
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
@@ -11,13 +13,23 @@ import (
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
-var volumeState = state.NewStateful(1.0)
+var (
+	volumeState     = state.NewStateful(1.0)
+	volumeIconState = state.NewStateful("speaker-3-symbolic")
+)
 
 func init() {
 	player.VolumeChanged.On(func(volume float64) bool {
 		schwifty.OnMainThreadOncePure(func() {
 			// Cube root the volume to account for the logarithmic nature of human volume perception
-			volumeState.SetValue(math.Pow(volume, 1.0/3.0))
+			realVolume := math.Pow(volume, 1.0/3.0)
+			volumeState.SetValue(realVolume)
+			if realVolume == 0 {
+				volumeIconState.SetValue("speaker-0-symbolic")
+			} else {
+				level := int(max(1, min(3, realVolume*3)))
+				volumeIconState.SetValue("speaker-" + strconv.Itoa(level) + "-symbolic")
+			}
 		})
 		return signals.Continue
 	})
@@ -38,4 +50,12 @@ func controlsVolumeSlider() schwifty.Popover {
 				return false
 			}),
 	)
+}
+
+func controlsVolumeMenu() schwifty.MenuButton {
+	return MenuButton().
+		TooltipText(gettext.Get("Volume")).
+		Popover(controlsVolumeSlider()).
+		BindIconName(volumeIconState).
+		WithCSSClass("flat")
 }

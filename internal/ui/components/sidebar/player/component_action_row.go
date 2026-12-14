@@ -187,11 +187,7 @@ func favouriteButton() schwifty.Button {
 
 func actionRow() schwifty.Box {
 	return HStack(
-		MenuButton().
-			TooltipText(gettext.Get("Volume")).
-			Popover(controlsVolumeSlider()).
-			IconName("speakers-symbolic").
-			WithCSSClass("flat"),
+		controlsVolumeMenu(),
 		favouriteButton(),
 		Button().
 			TooltipText(gettext.Get("Navigate to Album")).

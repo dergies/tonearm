@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: v1.4.2-21-g67c07b4\n"
+"Project-Id-Version: v1.5.1-8-g93cb15c\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-08 22:44+0200\n"
+"POT-Creation-Date: 2026-12-12 22:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,7 +53,7 @@ msgid "Add Album to Queue"
 msgstr ""
 
 #: internal/ui/components/tracklist_header/tracklist_header_collection.go:30
-#: internal/ui/routes/my_collection/tracks.go:52
+#: internal/ui/routes/my_collection/tracks.go:51
 msgid "Add My Tracks to Queue"
 msgstr ""
 
@@ -67,8 +67,8 @@ msgstr ""
 
 #: internal/ui/components/favourite_button/favourite_button.go:55
 #: internal/ui/components/favourite_button/favourite_button.go:90
-#: internal/ui/components/sidebar/player/component_action_row.go:125
-#: internal/ui/components/sidebar/player/component_action_row.go:146
+#: internal/ui/components/sidebar/player/component_action_row.go:126
+#: internal/ui/components/sidebar/player/component_action_row.go:147
 msgid "Add to Collection"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgstr ""
 msgid "Album by %s"
 msgstr ""
 
-#: internal/ui/routes/my-collection.go:52
+#: internal/ui/routes/my-collection.go:51
 #: internal/ui/routes/search/top.go:31
 msgid "Albums"
 msgstr ""
@@ -140,7 +140,7 @@ msgstr ""
 msgid "Allow Tracklist Images"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:227
+#: internal/ui/components/sidebar/player/component_action_row.go:224
 msgid "An error occurred while fetching the track mix"
 msgstr ""
 
@@ -172,13 +172,13 @@ msgstr ""
 msgid "An error occurred while playing the track"
 msgstr ""
 
-#: internal/ui/routes/my_collection/tracks.go:65
-#: internal/ui/routes/my_collection/tracks.go:71
+#: internal/ui/routes/my_collection/tracks.go:64
+#: internal/ui/routes/my_collection/tracks.go:70
 msgid "An error occurred while playing the tracks"
 msgstr ""
 
-#: internal/ui/routes/my_collection/tracks.go:79
-#: internal/ui/routes/my_collection/tracks.go:85
+#: internal/ui/routes/my_collection/tracks.go:78
+#: internal/ui/routes/my_collection/tracks.go:84
 msgid "An error occurred while shuffling the tracks"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Artist"
 msgstr ""
 
-#: internal/ui/routes/my-collection.go:47
+#: internal/ui/routes/my-collection.go:42
 #: internal/ui/routes/search/top.go:17
 msgid "Artists"
 msgstr ""
@@ -295,11 +295,11 @@ msgstr ""
 msgid "Copied URL to clipboard"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:244
+#: internal/ui/components/sidebar/player/component_action_row.go:241
 msgid "Copied track URL to clipboard"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:233
+#: internal/ui/components/sidebar/player/component_action_row.go:230
 msgid "Copy Track URL"
 msgstr ""
 
@@ -343,11 +343,11 @@ msgstr ""
 msgid "Enable Shuffle"
 msgstr ""
 
-#: internal/ui/components/sidebar/lyrics/lyrics.go:51
+#: internal/ui/components/sidebar/lyrics/lyrics.go:50
 msgid "Error Fetching Lyrics"
 msgstr ""
 
-#: internal/ui/routes/my-collection.go:43
+#: internal/ui/routes/my-collection.go:102
 msgid "Error loading collection"
 msgstr ""
 
@@ -376,7 +376,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_track_timeline.go:144
+#: internal/ui/components/sidebar/player/component_track_timeline.go:140
 msgid "High"
 msgstr ""
 
@@ -424,7 +424,7 @@ msgstr ""
 msgid "ListenBrainz API URL"
 msgstr ""
 
-#: internal/ui/components/sidebar/lyrics/lyrics.go:53
+#: internal/ui/components/sidebar/lyrics/lyrics.go:52
 msgid "Loading Lyrics"
 msgstr ""
 
@@ -449,11 +449,11 @@ msgstr ""
 msgid "Logging in to Last.fm"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_track_timeline.go:141
+#: internal/ui/components/sidebar/player/component_track_timeline.go:137
 msgid "Low (320 kbps)"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_track_timeline.go:138
+#: internal/ui/components/sidebar/player/component_track_timeline.go:134
 msgid "Low (96 kbps)"
 msgstr ""
 
@@ -466,7 +466,7 @@ msgstr ""
 msgid "Main Menu"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_track_timeline.go:147
+#: internal/ui/components/sidebar/player/component_track_timeline.go:143
 msgid "Max"
 msgstr ""
 
@@ -483,31 +483,31 @@ msgstr ""
 msgid "More…"
 msgstr ""
 
-#: internal/ui/routes/my_collection/albums.go:37
+#: internal/ui/routes/my_collection/albums.go:36
 msgid "My Albums"
 msgstr ""
 
-#: internal/ui/routes/my_collection/artists.go:37
+#: internal/ui/routes/my_collection/artists.go:36
 msgid "My Artists"
 msgstr ""
 
 #: internal/ui/components/tracklist_header/tracklist_header_collection.go:25
-#: internal/ui/routes/my-collection.go:34
-#: internal/ui/routes/my-collection.go:42
-#: internal/ui/routes/my-collection.go:72
-#: internal/ui/routes/my_collection/albums.go:23
-#: internal/ui/routes/my_collection/artists.go:23
-#: internal/ui/routes/my_collection/playlists.go:23
-#: internal/ui/routes/my_collection/tracks.go:32
+#: internal/ui/routes/my-collection.go:33
+#: internal/ui/routes/my-collection.go:79
+#: internal/ui/routes/my-collection.go:101
+#: internal/ui/routes/my_collection/albums.go:22
+#: internal/ui/routes/my_collection/artists.go:22
+#: internal/ui/routes/my_collection/playlists.go:22
+#: internal/ui/routes/my_collection/tracks.go:31
 msgid "My Collection"
 msgstr ""
 
-#: internal/ui/routes/my_collection/playlists.go:37
+#: internal/ui/routes/my_collection/playlists.go:36
 msgid "My Playlists"
 msgstr ""
 
 #: internal/services/tidal/openapi/collection.go:19
-#: internal/ui/routes/my_collection/tracks.go:57
+#: internal/ui/routes/my_collection/tracks.go:56
 msgid "My Tracks"
 msgstr ""
 
@@ -519,7 +519,7 @@ msgstr ""
 msgid "Navigate to %s"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:196
+#: internal/ui/components/sidebar/player/component_action_row.go:193
 #: internal/ui/components/tracklist/column_controls.go:28
 msgid "Navigate to Album"
 msgstr ""
@@ -545,7 +545,7 @@ msgstr ""
 msgid "Navigate to Home"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:210
+#: internal/ui/components/sidebar/player/component_action_row.go:207
 msgid "Navigate to Track Mix"
 msgstr ""
 
@@ -566,11 +566,11 @@ msgstr ""
 msgid "No Artist"
 msgstr ""
 
-#: internal/ui/components/sidebar/lyrics/lyrics.go:55
+#: internal/ui/components/sidebar/lyrics/lyrics.go:54
 msgid "No Lyrics Available"
 msgstr ""
 
-#: internal/ui/components/sidebar/lyrics/lyrics.go:49
+#: internal/ui/components/sidebar/lyrics/lyrics.go:48
 msgid "No Song Currently Playing"
 msgstr ""
 
@@ -578,13 +578,13 @@ msgstr ""
 msgid "No Track"
 msgstr ""
 
-#: internal/ui/components/sidebar/queue/queue.go:34
-#: internal/ui/components/sidebar/queue/queue.go:44
+#: internal/ui/components/sidebar/queue/queue.go:33
+#: internal/ui/components/sidebar/queue/queue.go:43
 msgid "No Tracks in Queue"
 msgstr ""
 
-#: internal/player/player.go:265
-#: internal/ui/components/sidebar/player/component_action_row.go:224
+#: internal/player/playback.go:163
+#: internal/ui/components/sidebar/player/component_action_row.go:221
 msgid "No mix found for the current track"
 msgstr ""
 
@@ -650,7 +650,7 @@ msgstr ""
 msgid "Playback"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_track_timeline.go:66
+#: internal/ui/components/sidebar/player/component_track_timeline.go:65
 msgid "Playback quality saved. Changes will be applied on next track change"
 msgstr ""
 
@@ -658,7 +658,7 @@ msgstr ""
 msgid "Player"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_playing_from.go:63
+#: internal/ui/components/sidebar/player/component_playing_from.go:72
 msgid "Playing From"
 msgstr ""
 
@@ -668,16 +668,16 @@ msgstr ""
 msgid "Playlist"
 msgstr ""
 
-#: internal/ui/routes/my-collection.go:57
+#: internal/ui/routes/my-collection.go:60
 #: internal/ui/routes/search/top.go:36
 msgid "Playlists"
 msgstr ""
 
-#: internal/ui/routes/my-collection.go:35
-#: internal/ui/routes/my_collection/albums.go:24
-#: internal/ui/routes/my_collection/artists.go:24
-#: internal/ui/routes/my_collection/playlists.go:24
-#: internal/ui/routes/my_collection/tracks.go:33
+#: internal/ui/routes/my-collection.go:34
+#: internal/ui/routes/my_collection/albums.go:23
+#: internal/ui/routes/my_collection/artists.go:23
+#: internal/ui/routes/my_collection/playlists.go:23
+#: internal/ui/routes/my_collection/tracks.go:32
 msgid "Please sign in to view your collection"
 msgstr ""
 
@@ -713,8 +713,8 @@ msgstr ""
 
 #: internal/ui/components/favourite_button/favourite_button.go:51
 #: internal/ui/components/favourite_button/favourite_button.go:86
-#: internal/ui/components/sidebar/player/component_action_row.go:121
-#: internal/ui/components/sidebar/player/component_action_row.go:142
+#: internal/ui/components/sidebar/player/component_action_row.go:122
+#: internal/ui/components/sidebar/player/component_action_row.go:143
 msgid "Remove from Collection"
 msgstr ""
 
@@ -876,12 +876,7 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: internal/player/playback.go:43
-#: internal/player/player_internal.go:113
-msgid "Track not available for streaming, skipping to next track"
-msgstr ""
-
-#: internal/ui/routes/my-collection.go:81
+#: internal/ui/routes/my-collection.go:88
 #: internal/ui/routes/search/top.go:46
 msgid "Tracks"
 msgstr ""
@@ -906,7 +901,7 @@ msgstr ""
 msgid "View All"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_action_row.go:190
+#: internal/ui/components/sidebar/player/component_volume_slider.go:57
 msgid "Volume"
 msgstr ""
 

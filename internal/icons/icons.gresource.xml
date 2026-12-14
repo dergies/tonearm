@@ -41,7 +41,10 @@
   <file alias="share-alt-symbolic.svg">scalable/actions/share-alt-symbolic.svg</file>
   <file alias="skip-backward-large-symbolic.svg">scalable/actions/skip-backward-large-symbolic.svg</file>
   <file alias="skip-forward-large-symbolic.svg">scalable/actions/skip-forward-large-symbolic.svg</file>
-  <file alias="speakers-symbolic.svg">scalable/actions/speakers-symbolic.svg</file>
+  <file alias="speaker-0-symbolic.svg">scalable/actions/speaker-0-symbolic.svg</file>
+  <file alias="speaker-1-symbolic.svg">scalable/actions/speaker-1-symbolic.svg</file>
+  <file alias="speaker-2-symbolic.svg">scalable/actions/speaker-2-symbolic.svg</file>
+  <file alias="speaker-3-symbolic.svg">scalable/actions/speaker-3-symbolic.svg</file>
   <file alias="speedometer5-symbolic.svg">scalable/actions/speedometer5-symbolic.svg</file>
   <file alias="user-trash-symbolic.svg">scalable/actions/user-trash-symbolic.svg</file>
   </gresource>
