@@ -15,9 +15,7 @@ import (
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
-var (
-	coverState = state.New[schwifty.Paintable](nil)
-)
+var coverState = state.NewStateful[schwifty.Paintable](resources.MissingAlbum())
 
 func init() {
 	var cancel context.CancelFunc
@@ -38,7 +36,6 @@ func init() {
 func trackCover() schwifty.Picture {
 	return components.SquirclePicture(
 		Picture().
-			FromPaintable(resources.MissingAlbum()).
 			BindPaintable(coverState).HExpand(true).
 			HAlign(gtk.AlignCenterValue).
 			ConnectConstruct(func(p *gtk.Picture) {
