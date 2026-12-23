@@ -4,8 +4,6 @@ import (
 	"maps"
 	"sync"
 	"sync/atomic"
-
-	"github.com/google/uuid"
 )
 
 const (
@@ -14,7 +12,6 @@ const (
 )
 
 type Subscription struct {
-	id      uuid.UUID
 	removed atomic.Bool
 }
 
@@ -27,7 +24,7 @@ type Signal[T any] struct {
 func (b *Signal[T]) On(handler func(T) bool) *Subscription {
 	b.mutex.Lock()
 	defer b.mutex.Unlock()
-	sub := &Subscription{id: uuid.New(), removed: atomic.Bool{}}
+	sub := &Subscription{}
 	b.handlers[sub] = handler
 	return sub
 }
