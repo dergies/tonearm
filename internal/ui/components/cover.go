@@ -23,11 +23,16 @@ var coverNotifyHandler = glib.NewCallback(new(func(mediaPtr uintptr, arg2 uintpt
 
 func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable]) context.CancelFunc {
 	ctx, cancel := context.WithCancel(context.Background())
+	setCover := func(image schwifty.Paintable) {
+		schwifty.OnMainThreadOncePure(func() {
+			if ctx.Err() == nil {
+				target.SetValue(image)
+			}
+		})
+	}
 
-	// If the cover has neither a static nor an animated image, use the missing album resource.
 	if !cover.HasStatic() && !cover.HasAnimated() {
-		target.SetValue(resources.MissingAlbum())
-		cancel()
+		setCover(resources.MissingAlbum())
 		return cancel
 	}
 
@@ -35,19 +40,13 @@ func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable]) c
 		if cover.HasStatic() {
 			texture, err := injector.MustInject[*imgutil.ImgUtil]().FetchCropped(cover.Static())
 			if err != nil {
-				target.SetValue(resources.MissingAlbum())
-				cancel()
+				setCover(resources.MissingAlbum())
 				return
 			}
-			if ctx.Err() == nil {
-				target.SetValue(texture)
-			}
+			setCover(texture)
 		}
 
-		// If the cover has no animated image, there is nothing left to do
-		if !cover.HasAnimated() {
-			target.SetValue(resources.MissingAlbum())
-			cancel()
+		if !cover.HasAnimated() || ctx.Err() != nil {
 			return
 		}
 
@@ -69,9 +68,7 @@ func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable]) c
 			media := gtk.MediaFileNewFromInternalPtr(mediaptr)
 			tracking.SetFinalizer("MediaFile", media)
 			callback.DeleteCallback(media.Object, "notify::prepared", handlerId)
-			if ctx.Err() == nil {
-				target.SetValue(media)
-			}
+			setCover(media)
 		})
 
 	}()
