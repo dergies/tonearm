@@ -18,6 +18,7 @@ type Subscription struct {
 type Signal[T any] struct {
 	mutex       sync.Mutex
 	handlers    map[*Subscription]func(T) bool
+	snapshot    map[*Subscription]func(T) bool
 	notifyMutex sync.Mutex
 }
 
@@ -26,6 +27,7 @@ func (b *Signal[T]) On(handler func(T) bool) *Subscription {
 	defer b.mutex.Unlock()
 	sub := &Subscription{}
 	b.handlers[sub] = handler
+	b.snapshot = nil
 	return sub
 }
 
@@ -38,11 +40,15 @@ func (b *Signal[T]) Unsubscribe(sub *Subscription) {
 	defer b.mutex.Unlock()
 	sub.removed.Store(true)
 	delete(b.handlers, sub)
+	b.snapshot = nil
 }
 
 func (b *Signal[T]) Notify(value T) {
 	b.mutex.Lock()
-	handlers := maps.Clone(b.handlers)
+	if b.snapshot == nil {
+		b.snapshot = maps.Clone(b.handlers)
+	}
+	handlers := b.snapshot
 	b.mutex.Unlock()
 
 	b.notifyMutex.Lock()
