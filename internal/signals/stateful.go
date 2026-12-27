@@ -5,7 +5,7 @@ import (
 )
 
 type StatefulSignal[T any] struct {
-	Signal[func(T) bool]
+	Signal[T]
 	currentValue T
 	lock         sync.RWMutex
 }
@@ -33,7 +33,7 @@ func (s *StatefulSignal[T]) On(handler func(T) bool) *Subscription {
 	s.lock.RUnlock()
 
 	if handler(currentVal) {
-		s.Signal.removeHandler(sub)
+		s.Unsubscribe(sub)
 	}
 	return sub
 }
@@ -52,6 +52,6 @@ func NewStatefulSignal[T any](initialValue T) *StatefulSignal[T] {
 	return &StatefulSignal[T]{
 		currentValue: initialValue,
 		lock:         sync.RWMutex{},
-		Signal:       NewSignal[func(T) bool](),
+		Signal:       NewSignal[T](),
 	}
 }
