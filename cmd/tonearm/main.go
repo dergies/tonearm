@@ -22,7 +22,6 @@ import (
 	"codeberg.org/dergs/tonearm/pkg/utils/imgutil"
 	"codeberg.org/puregotk/puregotk/v4/adw"
 	"codeberg.org/puregotk/puregotk/v4/gio"
-	"codeberg.org/puregotk/puregotk/v4/gtk"
 	"github.com/infinytum/injector"
 )
 
@@ -57,11 +56,6 @@ func main() {
 func onActivate(_ gio.Application) {
 	window := ui.NewWindow(app)
 	window.Present()
-	window.ConnectCloseRequest(new(func(w gtk.Window) bool {
-		// Closing the window hides it; only explicit quit actions exit the app.
-		window.Hide()
-		return true
-	}))
 
 	if err := secrets.Healthcheck(); err != nil {
 		slog.Error("Secret service health check failed", "title", err.Title, "body", err.Body, "fatal", err.Fatal)

@@ -7,6 +7,7 @@ import (
 	"os"
 	"sync"
 
+	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/settings"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	"codeberg.org/dergs/tonearm/pkg/systray"
@@ -31,6 +32,8 @@ var (
 )
 
 const (
+	Supported = true
+
 	iconNameColored  = "dev.dergs.Tonearm"
 	iconNameSymbolic = "dev.dergs.Tonearm-symbolic"
 )
@@ -59,9 +62,11 @@ func updateSystray() {
 	if shouldShow && server == nil {
 		var err error
 		server, err = systray.NewServer(systray.Config{
-			ID:       "dev.dergs.Tonearm",
-			Title:    "Tonearm",
-			IconName: iconName,
+			ID:        "dev.dergs.Tonearm",
+			Title:     "Tonearm",
+			IconName:  iconName,
+			OpenLabel: gettext.Get("Open Tonearm"),
+			QuitLabel: gettext.Get("Quit"),
 		})
 		if err != nil {
 			slog.Error("failed to create systray server", "error", err, "module", "systray")
@@ -86,6 +91,7 @@ func updateSystray() {
 
 		if err := server.Register(); err != nil {
 			slog.Error("failed to register systray server", "error", err, "module", "systray")
+			server.Unregister()
 			server = nil
 			return
 		}

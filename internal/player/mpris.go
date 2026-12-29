@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"sync"
 	"time"
 
-	"codeberg.org/dergs/tonearm/internal/g"
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/pkg/mpris"
 	"codeberg.org/puregotk/puregotk/v4/adw"
@@ -16,7 +16,7 @@ import (
 	"github.com/infinytum/injector"
 )
 
-var mprisServer = g.Lazy(func() *mpris.Server {
+var mprisServer = sync.OnceValue(func() *mpris.Server {
 	mprisServer := mpris.NewMprisServer("org.mpris.MediaPlayer2.dev.dergs.Tonearm", "dev.dergs.Tonearm", "Tonearm")
 	mprisServer.OnPause(Pause)
 	mprisServer.OnPlayPause(PlayPause)

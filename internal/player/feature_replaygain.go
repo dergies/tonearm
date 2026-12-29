@@ -3,8 +3,8 @@ package player
 import (
 	"fmt"
 	"log/slog"
+	"sync"
 
-	"codeberg.org/dergs/tonearm/internal/g"
 	"codeberg.org/dergs/tonearm/internal/player/statemachine"
 	"codeberg.org/dergs/tonearm/internal/settings"
 	"codeberg.org/dergs/tonearm/internal/signals"
@@ -13,7 +13,7 @@ import (
 )
 
 var (
-	rgvolume = g.Lazy(func() *gst.Element {
+	rgvolume = sync.OnceValue(func() *gst.Element {
 		rgvolume, err := gst.NewElementWithName("rgvolume", "rgvolume")
 		if err != nil {
 			panic(err)

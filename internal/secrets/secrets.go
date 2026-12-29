@@ -2,15 +2,14 @@ package secrets
 
 import (
 	"errors"
-
-	"codeberg.org/dergs/tonearm/internal/g"
+	"sync"
 )
 
 var (
 	ErrKeyNotFound = errors.New("key not found")
 )
 
-var getService = g.Lazy(func() Service {
+var getService = sync.OnceValue(func() Service {
 	return newService()
 })
 

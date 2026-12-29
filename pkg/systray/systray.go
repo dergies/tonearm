@@ -3,7 +3,6 @@ package systray
 import (
 	"fmt"
 	"log/slog"
-	"os"
 
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/prop"
@@ -36,7 +35,6 @@ type ToolTip struct {
 
 type Server struct {
 	conn       *dbus.Conn
-	sniName    string
 	id         string
 	title      string
 	sniObj     *sniObject
@@ -46,9 +44,11 @@ type Server struct {
 }
 
 type Config struct {
-	ID       string
-	Title    string
-	IconName string
+	ID        string
+	Title     string
+	IconName  string
+	OpenLabel string
+	QuitLabel string
 }
 
 func NewServer(config Config) (*Server, error) {
@@ -57,16 +57,12 @@ func NewServer(config Config) (*Server, error) {
 		return nil, fmt.Errorf("failed to connect to session D-Bus: %w", err)
 	}
 
-	pid := os.Getpid()
-	name := fmt.Sprintf("org.kde.StatusNotifierItem-%d-1", pid)
-
 	s := &Server{
-		conn:    conn,
-		sniName: name,
-		id:      config.ID,
-		title:   config.Title,
+		conn:  conn,
+		id:    config.ID,
+		title: config.Title,
 	}
-	s.menuObj = newMenuObject(s)
+	s.menuObj = newMenuObject(s, config)
 	s.sniObj = newSNIObject(s, config.IconName)
 	return s, nil
 }
@@ -117,27 +113,46 @@ func (s *Server) Register() error {
 		return fmt.Errorf("failed to export dbusmenu properties: %w", err)
 	}
 
-	reply, err := s.conn.RequestName(s.sniName, dbus.NameFlagDoNotQueue)
+	// Handle the case where the notifier watcher is not ready yet
+	// or maybe gets restarted.
+	signals := make(chan *dbus.Signal, 1)
+	s.conn.Signal(signals)
+	err := s.conn.AddMatchSignal(
+		dbus.WithMatchSender("org.freedesktop.DBus"),
+		dbus.WithMatchInterface("org.freedesktop.DBus"),
+		dbus.WithMatchMember("NameOwnerChanged"),
+		dbus.WithMatchArg(0, watcherService),
+	)
+	s.registerWithWatcher()
 	if err != nil {
-		return fmt.Errorf("failed to request D-Bus name %s: %w", s.sniName, err)
-	}
-	if reply != dbus.RequestNameReplyPrimaryOwner {
-		return fmt.Errorf("D-Bus name %s is already taken", s.sniName)
-	}
-
-	watcher := s.conn.Object(watcherService, watcherPath)
-	if call := watcher.Call(watcherIface+".RegisterStatusNotifierItem", 0, s.sniName); call.Err != nil {
-		log.Warn("could not register with StatusNotifierWatcher; systray icon may not appear",
-			"error", call.Err)
+		s.conn.RemoveSignal(signals)
+		log.Warn("could not monitor StatusNotifierWatcher", "error", err)
+		return nil
 	}
 
+	// Closing the connection in Unregister closes the signal channel.
+	// So we can safely let this run in a go routine unsupervised.
+	go func() {
+		for signal := range signals {
+			// Double-check we are processing only what we expect
+			if signal.Name == "org.freedesktop.DBus.NameOwnerChanged" && signal.Body[2] != "" {
+				s.registerWithWatcher()
+			}
+		}
+	}()
 	return nil
 }
 
-func (s *Server) Unregister() {
-	if _, err := s.conn.ReleaseName(s.sniName); err != nil {
-		log.Warn("error releasing D-Bus name", "name", s.sniName, "error", err)
+func (s *Server) registerWithWatcher() {
+	// Passing the path as a string lets the watcher use this connection's unique bus name.
+	watcher := s.conn.Object(watcherService, watcherPath)
+	if call := watcher.Call(watcherIface+".RegisterStatusNotifierItem", 0, string(sniPath)); call.Err != nil {
+		log.Warn("could not register with StatusNotifierWatcher; systray icon may not appear",
+			"error", call.Err)
 	}
+}
+
+func (s *Server) Unregister() {
 	if err := s.conn.Close(); err != nil {
 		log.Warn("error closing D-Bus connection", "error", err)
 	}

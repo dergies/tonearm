@@ -2,9 +2,9 @@ package queue
 
 import (
 	"log/slog"
+	"sync"
 	"time"
 
-	"codeberg.org/dergs/tonearm/internal/g"
 	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/player"
 	"codeberg.org/dergs/tonearm/internal/signals"
@@ -45,7 +45,7 @@ func init() {
 	})
 }
 
-var queueList = g.Lazy(func() *gtk.ScrolledWindow {
+var queueList = sync.OnceValue(func() *gtk.ScrolledWindow {
 	var (
 		trackList     = makeQueueTracklist(player.UserQueue, userQueueState)
 		trackListBase = makeQueueTracklist(player.BaseQueue, baseQueueState)

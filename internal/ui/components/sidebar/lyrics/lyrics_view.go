@@ -2,9 +2,9 @@ package lyrics
 
 import (
 	"slices"
+	"sync"
 	"time"
 
-	"codeberg.org/dergs/tonearm/internal/g"
 	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
@@ -19,7 +19,7 @@ var (
 	userManuallyScrolled = state.NewStateful(false)
 )
 
-var lyricsView = g.Lazy(func() (w *gtk.ScrolledWindow) {
+var lyricsView = sync.OnceValue(func() (w *gtk.ScrolledWindow) {
 	w = ScrolledWindow().
 		HPadding(14).
 		BindChild(lyricsList).
@@ -52,7 +52,7 @@ var lyricsView = g.Lazy(func() (w *gtk.ScrolledWindow) {
 	return
 })
 
-var lyricsOverlay = g.Lazy(func() *gtk.Overlay {
+var lyricsOverlay = sync.OnceValue(func() *gtk.Overlay {
 	overlay := gtk.NewOverlay()
 	overlay.SetChild(&lyricsView().Widget)
 	overlay.AddOverlay(

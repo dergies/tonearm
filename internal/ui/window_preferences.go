@@ -5,6 +5,7 @@ import (
 	"log/slog"
 
 	"codeberg.org/dergs/tonearm/internal/features/scrobbling"
+	"codeberg.org/dergs/tonearm/internal/features/systray"
 	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/settings"
 	"codeberg.org/dergs/tonearm/internal/signals"
@@ -16,29 +17,45 @@ import (
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
+func backgroundActivityRow() schwifty.BaseWidgetable {
+	title := gettext.Get("Allow Background Activity")
+	subtitle := gettext.Get("Allow Tonearm to run in the background by hiding the player window instead of quitting the application")
+	if !systray.Supported {
+		return SwitchRow().
+			Title(title).
+			Subtitle(subtitle).
+			ConnectConstruct(func(sr *adw.SwitchRow) {
+				settings.General().BindRunInBackground(&sr.Object, "active")
+			})
+	}
+
+	return ExpanderRow(
+		SwitchRow().
+			Title(gettext.Get("Show System Tray Icon")).
+			Subtitle(gettext.Get("Open or quit Tonearm from the system tray")).
+			ConnectConstruct(func(sr *adw.SwitchRow) {
+				settings.General().BindShowSystrayIcon(&sr.Object, "active")
+			}),
+		SwitchRow().
+			Title(gettext.Get("Monochrome System Tray Icon")).
+			Subtitle(gettext.Get("Use the symbolic system tray icon instead of the full-color application icon")).
+			ConnectConstruct(func(sr *adw.SwitchRow) {
+				settings.General().BindShowSystrayIcon(&sr.Object, "visible")
+				settings.General().BindSystraySymbolicIcon(&sr.Object, "active")
+			}),
+	).
+		Title(title).
+		Subtitle(subtitle).
+		ShowEnableSwitch(true).
+		Expanded(true).
+		ConnectConstruct(func(row *adw.ExpanderRow) {
+			settings.General().BindRunInBackground(&row.Object, "enable-expansion")
+		})
+}
+
 func buildPreferencesGeneral(dialog *adw.PreferencesDialog) adwbindings.PreferencesPage {
 	return PreferencesPage(
-		PreferencesGroup(
-			SwitchRow().
-				Title(gettext.Get("Allow Background Activity")).
-				Subtitle(gettext.Get("Allow Tonearm to run in the background by hiding the player window instead of quitting the application")).
-				ConnectConstruct(func(sr *adw.SwitchRow) {
-					settings.General().BindRunInBackground(&sr.Object, "active")
-				}),
-			SwitchRow().
-				Title(gettext.Get("Show System Tray Icon")).
-				Subtitle(gettext.Get("Show a system tray icon when running in the background, allowing you to control playback and restore the window")).
-				ConnectConstruct(func(sr *adw.SwitchRow) {
-					settings.General().BindShowSystrayIcon(&sr.Object, "active")
-				}),
-			SwitchRow().
-				Title(gettext.Get("Monochrome System Tray Icon")).
-				Subtitle(gettext.Get("Use the symbolic system tray icon instead of the full-color application icon")).
-				ConnectConstruct(func(sr *adw.SwitchRow) {
-					settings.General().BindShowSystrayIcon(&sr.Object, "visible")
-					settings.General().BindSystraySymbolicIcon(&sr.Object, "active")
-				}),
-		).
+		PreferencesGroup(backgroundActivityRow()).
 			Title(gettext.Get("Background Activity")).
 			Description(gettext.Get("Configure the behaviour of Tonearm when running in the background")),
 		PreferencesGroup(

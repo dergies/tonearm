@@ -2,8 +2,8 @@ package ui
 
 import (
 	"log/slog"
+	"sync"
 
-	"codeberg.org/dergs/tonearm/internal/g"
 	"codeberg.org/dergs/tonearm/internal/notifications"
 	"codeberg.org/dergs/tonearm/internal/router"
 	"codeberg.org/dergs/tonearm/internal/settings"
@@ -26,7 +26,7 @@ type Window struct {
 	*adw.ApplicationWindow
 }
 
-var loadingView = g.Lazy(func() *gtk.Widget {
+var loadingView = sync.OnceValue(func() *gtk.Widget {
 	widget := Clamp().MaximumSize(50).Child(Spinner()).ToGTK()
 	widget.Ref()
 	return widget
@@ -51,6 +51,7 @@ func NewWindow(app *adw.Application) *Window {
 	window.SetContent(window.build())
 	window.SetTitle("Tonearm")
 	window.SetIconName("logo-symbolic")
+	settings.General().BindRunInBackground(&window.Object, "hide-on-close")
 	window.SetDefaultSize(settings.General().GetWindowWidth(), settings.General().GetWindowHeight())
 	// For some reason the bindings do not allow to specify which property
 	window.ConnectNotify(new(func(gobject.Object, uintptr) {

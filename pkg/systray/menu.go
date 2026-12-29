@@ -1,10 +1,6 @@
 package systray
 
-import (
-	"fmt"
-
-	"github.com/godbus/dbus/v5"
-)
+import "github.com/godbus/dbus/v5"
 
 type menuItem struct {
 	ID         int32
@@ -25,19 +21,26 @@ type menuItemProps struct {
 }
 
 type menuObject struct {
-	server   *Server
-	revision uint32
+	server    *Server
+	revision  uint32
+	openLabel string
+	quitLabel string
 }
 
-func newMenuObject(server *Server) *menuObject {
-	return &menuObject{server: server, revision: 1}
+func newMenuObject(server *Server, config Config) *menuObject {
+	return &menuObject{
+		server:    server,
+		revision:  1,
+		openLabel: config.OpenLabel,
+		quitLabel: config.QuitLabel,
+	}
 }
 
 func (m *menuObject) GetLayout(parentId int32, recursionDepth int32, propertyNames []string) (uint32, menuItem, *dbus.Error) {
 	open := menuItem{
 		ID: 1,
 		Properties: map[string]dbus.Variant{
-			"label":   dbus.MakeVariant(fmt.Sprintf("Open %s", m.server.title)),
+			"label":   dbus.MakeVariant(m.openLabel),
 			"enabled": dbus.MakeVariant(true),
 			"visible": dbus.MakeVariant(true),
 		},
@@ -56,7 +59,7 @@ func (m *menuObject) GetLayout(parentId int32, recursionDepth int32, propertyNam
 	quit := menuItem{
 		ID: 3,
 		Properties: map[string]dbus.Variant{
-			"label":   dbus.MakeVariant("Quit"),
+			"label":   dbus.MakeVariant(m.quitLabel),
 			"enabled": dbus.MakeVariant(true),
 			"visible": dbus.MakeVariant(true),
 		},
@@ -89,11 +92,11 @@ func (m *menuObject) Event(id int32, eventId string, data dbus.Variant, timestam
 		return nil
 	}
 	switch id {
-	case 1: // "Open Tonearm"
+	case 1: // Open
 		if cb := m.server.onActivate; cb != nil {
 			go cb()
 		}
-	case 3: // "Quit"
+	case 3: // Quit
 		if cb := m.server.onQuit; cb != nil {
 			go cb()
 		}
@@ -102,7 +105,13 @@ func (m *menuObject) Event(id int32, eventId string, data dbus.Variant, timestam
 }
 
 func (m *menuObject) EventGroup(events []menuEvent) ([]int32, *dbus.Error) {
-	return []int32{}, nil
+	var failedIDs []int32
+	for _, event := range events {
+		if err := m.Event(event.ID, event.EventID, event.Data, event.Timestamp); err != nil {
+			failedIDs = append(failedIDs, event.ID)
+		}
+	}
+	return failedIDs, nil
 }
 
 func (m *menuObject) AboutToShow(id int32) (bool, *dbus.Error) {
