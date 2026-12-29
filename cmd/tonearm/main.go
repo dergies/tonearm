@@ -11,12 +11,12 @@ import (
 	_ "codeberg.org/dergs/tonearm/internal/styles"
 
 	_ "codeberg.org/dergs/tonearm/internal/features/scrobbling"
+	_ "codeberg.org/dergs/tonearm/internal/features/systray"
 	_ "codeberg.org/dergs/tonearm/internal/services"
 
 	"codeberg.org/dergs/tonearm/internal/player"
 	"codeberg.org/dergs/tonearm/internal/router"
 	"codeberg.org/dergs/tonearm/internal/secrets"
-	"codeberg.org/dergs/tonearm/internal/settings"
 	"codeberg.org/dergs/tonearm/internal/ui"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/tracking"
 	"codeberg.org/dergs/tonearm/pkg/utils/imgutil"
@@ -58,13 +58,9 @@ func onActivate(_ gio.Application) {
 	window := ui.NewWindow(app)
 	window.Present()
 	window.ConnectCloseRequest(new(func(w gtk.Window) bool {
-		// Only allow running in background if there is a track playing,
-		// so that the user can bring the app back up with MPRIS
-		if settings.General().ShouldRunInBackground() && player.TrackChanged.CurrentValue() != nil {
-			window.Hide()
-			return true
-		}
-		return false
+		// Closing the window hides it; only explicit quit actions exit the app.
+		window.Hide()
+		return true
 	}))
 
 	if err := secrets.Healthcheck(); err != nil {

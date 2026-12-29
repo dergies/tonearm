@@ -17,12 +17,28 @@ func (g *GeneralSettings) BindDefaultPage(target *gobject.Object, property strin
 	g.settings.Bind("default-page", target, property, gio.GSettingsBindNoSensitivityValue)
 }
 
+func (g *GeneralSettings) BindShowSystrayIcon(target *gobject.Object, property string) {
+	g.settings.Bind("show-systray-icon", target, property, gio.GSettingsBindNoSensitivityValue)
+}
+
+func (g *GeneralSettings) BindSystraySymbolicIcon(target *gobject.Object, property string) {
+	g.settings.Bind("systray-symbolic-icon", target, property, gio.GSettingsBindNoSensitivityValue)
+}
+
 func (g *GeneralSettings) ShouldHideSecretServiceWarning() bool {
 	return g.settings.GetBoolean("hide-secret-service-warning")
 }
 
 func (g *GeneralSettings) ShouldRunInBackground() bool {
 	return g.settings.GetBoolean("allow-running-in-background")
+}
+
+func (g *GeneralSettings) ShowSystrayIcon() bool {
+	return g.settings.GetBoolean("show-systray-icon")
+}
+
+func (g *GeneralSettings) SystraySymbolicIcon() bool {
+	return g.settings.GetBoolean("systray-symbolic-icon")
 }
 
 func (g *GeneralSettings) DefaultPage() string {

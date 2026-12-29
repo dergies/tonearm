@@ -25,6 +25,19 @@ func buildPreferencesGeneral(dialog *adw.PreferencesDialog) adwbindings.Preferen
 				ConnectConstruct(func(sr *adw.SwitchRow) {
 					settings.General().BindRunInBackground(&sr.Object, "active")
 				}),
+			SwitchRow().
+				Title(gettext.Get("Show System Tray Icon")).
+				Subtitle(gettext.Get("Show a system tray icon when running in the background, allowing you to control playback and restore the window")).
+				ConnectConstruct(func(sr *adw.SwitchRow) {
+					settings.General().BindShowSystrayIcon(&sr.Object, "active")
+				}),
+			SwitchRow().
+				Title(gettext.Get("Monochrome System Tray Icon")).
+				Subtitle(gettext.Get("Use the symbolic system tray icon instead of the full-color application icon")).
+				ConnectConstruct(func(sr *adw.SwitchRow) {
+					settings.General().BindShowSystrayIcon(&sr.Object, "visible")
+					settings.General().BindSystraySymbolicIcon(&sr.Object, "active")
+				}),
 		).
 			Title(gettext.Get("Background Activity")).
 			Description(gettext.Get("Configure the behaviour of Tonearm when running in the background")),

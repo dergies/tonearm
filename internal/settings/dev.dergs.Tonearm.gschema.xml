@@ -7,6 +7,16 @@
     		<summary>Run in Background</summary>
     		<description>Whether the application should run in the background when the window is closed</description>
     	</key>
+	    <key name="show-systray-icon" type="b">
+    		<default>false</default>
+    		<summary>Show System Tray Icon</summary>
+    		<description>Show a system tray icon while the application is running in the background</description>
+    	</key>
+		<key name="systray-symbolic-icon" type="b">
+			<default>true</default>
+			<summary>Use Symbolic System Tray Icon</summary>
+			<description>Use the monochrome symbolic icon in the system tray instead of the full-color icon</description>
+		</key>
         <key name="default-page" type="s">
 			<default>'home'</default>
 			<summary>Default Page</summary>
