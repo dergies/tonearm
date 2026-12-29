@@ -8,24 +8,27 @@ import (
 )
 
 func nextTrack(peek bool) (tonearm.Track, bool, error) {
-	nextTrack := tonearm.Track(statemachine.TrackChanged.CurrentValue())
+	currentTrack := statemachine.TrackChanged.CurrentValue()
 	repeatMode := RepeatModeChanged.CurrentValue()
 
-	// If we are not repeating the current track, fetch the next streamable track from the queue.
-	if repeatMode != RepeatModeTrack {
-		// Fetch the next track from the queue, keep fetching until
-		// we hit the next streamable track.
-		nextTrack = getNextTrackFromQueue(true)
-		for nextTrack != nil && !nextTrack.IsStreamable() {
-			getNextTrackFromQueue(false)
-			nextTrack = getNextTrackFromQueue(true)
-		}
-		if !peek {
-			getNextTrackFromQueue(false)
-		}
+	// Only repeat the current track if we have one. Starting a new
+	// tracklist clears the current track but keeps the repeat mode.
+	if repeatMode == RepeatModeTrack && currentTrack != nil {
+		return currentTrack, true, nil
 	}
 
-	return nextTrack, repeatMode == RepeatModeTrack, nil
+	// Otherwise, keep fetching tracks from the queue until we find
+	// a streamable track or the queue is empty.
+	nextTrack := getNextTrackFromQueue(true)
+	for nextTrack != nil && !nextTrack.IsStreamable() {
+		getNextTrackFromQueue(false)
+		nextTrack = getNextTrackFromQueue(true)
+	}
+	if !peek {
+		getNextTrackFromQueue(false)
+	}
+
+	return nextTrack, false, nil
 }
 
 func previousTrack(peek bool) (tonearm.Track, error) {

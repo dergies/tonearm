@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"codeberg.org/dergs/tonearm/internal/player/statemachine"
-	"codeberg.org/dergs/tonearm/pkg/tonearm"
 	"github.com/go-gst/go-gst/gst"
 )
 
@@ -69,8 +68,7 @@ func Previous() {
 		logger.Error("failed to get previous track", "error", err)
 		return
 	}
-	currentTrack := tonearm.Track(TrackChanged.CurrentValue())
-	if currentTrack != nil {
+	if currentTrack := TrackChanged.CurrentValue(); currentTrack != nil {
 		UserQueue.Prepend(currentTrack)
 	}
 
