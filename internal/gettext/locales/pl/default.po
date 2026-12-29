@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-26-g6264155\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Łukasz Horodecki <lukasz@horodecki.net>\n"
 "Language-Team: Polish <https://translate.codeberg.org/projects/tonearm/"
@@ -370,6 +370,9 @@ msgstr "Najwyższa"
 msgid "Maximum history length before dropping old entries"
 msgstr "Maksymalna długość historii przed usuwaniem starych pozycji"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "Więcej"
 
@@ -472,6 +475,12 @@ msgstr "Starsze"
 
 msgid "Open TIDAL Page"
 msgstr "Otwórz stronę TIDAL"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr "Podstawowy adres URL OpenAPI"
@@ -586,6 +595,9 @@ msgstr "Ustaw aktualną stronę jako domyślną"
 msgid "Set the same volume for all tracks"
 msgstr "Ustaw jednakową głośność wszystkich utworów"
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "Odtwarzaj losowo album"
 
@@ -684,6 +696,10 @@ msgstr "Niewspierany typ albumu"
 
 msgid "Unsupported activity"
 msgstr "Niewspierana aktywność"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "Wszystkie"

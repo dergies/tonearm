@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
 "Language-Team: Estonian <https://translate.codeberg.org/projects/tonearm/"
@@ -369,6 +369,9 @@ msgstr "Maksimaalne"
 msgid "Maximum history length before dropping old entries"
 msgstr "Ajaloo pikkus, millest vanemad kirjed kustutatakse"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "Veel"
 
@@ -471,6 +474,12 @@ msgstr "Vanemad"
 
 msgid "Open TIDAL Page"
 msgstr "Ava TIDAL-i leht"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr "OpenAPI lähteaadress"
@@ -585,6 +594,9 @@ msgstr "Määra see leht vaikimisi leheks"
 msgid "Set the same volume for all tracks"
 msgstr "Määra kõikidele lugudele sama helivaljus"
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "Sega album"
 
@@ -683,6 +695,10 @@ msgstr "Tundmatu albumi tüüp"
 
 msgid "Unsupported activity"
 msgstr "Mittetoetatud tegevus"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "Vaata kõiki"

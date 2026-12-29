@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-03-10 07:50+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: Czech <https://translate.codeberg.org/projects/tonearm/"
@@ -367,6 +367,9 @@ msgstr "Máks"
 msgid "Maximum history length before dropping old entries"
 msgstr "Maximální délka historie před zrušením starých záznamů"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "Více"
 
@@ -469,6 +472,12 @@ msgstr "Starší"
 
 msgid "Open TIDAL Page"
 msgstr "Otevřít stránku TIDAL"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr ""
@@ -582,6 +591,9 @@ msgstr "Nastavit aktuální stránku jako výchozí"
 msgid "Set the same volume for all tracks"
 msgstr "Nastavte stejnou hlasitost pro všechny skladby"
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "Náhodné přehrávání alba"
 
@@ -674,6 +686,10 @@ msgstr "Neznámý typ alba"
 
 msgid "Unsupported activity"
 msgstr "Nepodporovaná aktivita"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "Zobrazit Vše"

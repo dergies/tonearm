@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-08-11 02:26+0000\n"
 "Last-Translator: Gustavo Fernandes <marshall570@noreply.codeberg.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.codeberg.org/projects/"
@@ -369,6 +369,9 @@ msgstr "Máximo"
 msgid "Maximum history length before dropping old entries"
 msgstr "Tamanho máximo do histórico antes de eliminar registros antigos"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "Mais"
 
@@ -471,6 +474,12 @@ msgstr "Mais antigo"
 
 msgid "Open TIDAL Page"
 msgstr "Abrir página do TIDAL"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr "URL base da OpenAPI"
@@ -584,6 +593,9 @@ msgstr "Definir página atual como principal"
 msgid "Set the same volume for all tracks"
 msgstr "Definir o volume igualmente para todas as faixas"
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "Embaralhar álbum"
 
@@ -682,6 +694,10 @@ msgstr "Tipo de álbum desconhecido"
 
 msgid "Unsupported activity"
 msgstr "Atividade não suportada"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "Ver tudo"

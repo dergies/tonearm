@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-10-24 20:27+0000\n"
 "Last-Translator: Sietse <sietse@noreply.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/tonearm/"
@@ -367,6 +367,9 @@ msgstr ""
 msgid "Maximum history length before dropping old entries"
 msgstr "Maxium geschiedenis lengte voordat oude vermeldingen worden verwijderd"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "Meer"
 
@@ -468,6 +471,12 @@ msgstr "Ouder"
 
 msgid "Open TIDAL Page"
 msgstr "Open TIDAL Pagina"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr ""
@@ -581,6 +590,9 @@ msgstr "Stel huidige pagina in als standaard"
 msgid "Set the same volume for all tracks"
 msgstr "Zet het volume gelijk voor alle nummers"
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "Hussel Album"
 
@@ -681,6 +693,10 @@ msgstr "Onbekend album type"
 
 msgid "Unsupported activity"
 msgstr "Niet ondersteunde activiteit"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "Zie alle"
