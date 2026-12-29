@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:08+0100\n"
+"POT-Creation-Date: 2026-12-28 19:04+0100\n"
 "PO-Revision-Date: 2026-02-12 16:42+0000\n"
 "Last-Translator: Poesty Li <poesty7450@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
@@ -353,6 +353,9 @@ msgstr "最大"
 msgid "Maximum history length before dropping old entries"
 msgstr "在丢弃旧条目前的最大历史记录长度"
 
+msgid "Monochrome System Tray Icon"
+msgstr ""
+
 msgid "More"
 msgstr "更多"
 
@@ -453,6 +456,12 @@ msgstr "更早"
 
 msgid "Open TIDAL Page"
 msgstr "打开 TIDAL 页面"
+
+msgid "Open Tonearm"
+msgstr ""
+
+msgid "Open or quit Tonearm from the system tray"
+msgstr ""
 
 msgid "OpenAPI Base URL"
 msgstr ""
@@ -565,6 +574,9 @@ msgstr "将当前页面设为默认"
 msgid "Set the same volume for all tracks"
 msgstr ""
 
+msgid "Show System Tray Icon"
+msgstr ""
+
 msgid "Shuffle Album"
 msgstr "随机播放专辑"
 
@@ -654,6 +666,10 @@ msgstr "未知专辑类型"
 
 msgid "Unsupported activity"
 msgstr "不支持的活动"
+
+msgid ""
+"Use the symbolic system tray icon instead of the full-color application icon"
+msgstr ""
 
 msgid "View All"
 msgstr "查看全部"
