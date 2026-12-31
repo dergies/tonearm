@@ -10,6 +10,7 @@ import (
 	_ "codeberg.org/dergs/tonearm/internal/icons"
 	_ "codeberg.org/dergs/tonearm/internal/styles"
 
+	"codeberg.org/dergs/tonearm/internal/features/debugging"
 	_ "codeberg.org/dergs/tonearm/internal/features/scrobbling"
 	_ "codeberg.org/dergs/tonearm/internal/features/systray"
 	_ "codeberg.org/dergs/tonearm/internal/services"
@@ -27,7 +28,7 @@ import (
 
 func init() {
 	slog.SetLogLoggerLevel(slog.LevelInfo)
-	if os.Getenv("TONEARM_DEBUG") == "1" {
+	if debugging.IsDebugMode() {
 		go tracking.LogAliveObjects()
 	}
 }

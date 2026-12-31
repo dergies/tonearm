@@ -3,6 +3,7 @@ package syntax
 import (
 	"runtime/debug"
 
+	"codeberg.org/dergs/tonearm/internal/features/debugging"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/callback"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/tracking"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
@@ -27,7 +28,10 @@ func managedWidget[InnerType manageableWidget, T func() InnerType](tag string, f
 	// Track where the schwifty expression was originally created
 	// as it may be actually constructed somewhere entirely different
 	// when getting rendered.
-	creationStack := debug.Stack()
+	var creationStack []byte
+	if debugging.IsDebugMode() {
+		creationStack = debug.Stack()
+	}
 
 	return func() InnerType {
 		widget := fn()

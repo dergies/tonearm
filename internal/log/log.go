@@ -4,11 +4,12 @@ import (
 	"log/slog"
 	"os"
 
+	"codeberg.org/dergs/tonearm/internal/features/debugging"
 	"github.com/Marlliton/slogpretty"
 )
 
 func init() {
-	if os.Getenv("TONEARM_DEBUG") == "1" {
+	if debugging.IsDebugMode() {
 		handler := slogpretty.New(os.Stdout, &slogpretty.Options{
 			Level:      slog.LevelDebug,
 			Colorful:   true,                         // Enable colors. Default is true
