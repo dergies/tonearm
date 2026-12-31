@@ -2,6 +2,7 @@ package factory
 
 import (
 	"codeberg.org/dergs/tonearm/pkg/schwifty/callback"
+	"codeberg.org/dergs/tonearm/pkg/schwifty/tracking"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
@@ -49,6 +50,7 @@ func NewSignalListItemFactory() SignalListItemFactory {
 		factory.ConnectSetup(&FactorySetupCallback)
 		factory.ConnectBind(&FactoryBindCallback)
 		factory.ConnectUnbind(&FactoryUnbindCallback)
+		tracking.WatchDestruction("SignalListItemFactory", factory)
 		return factory
 	}
 }

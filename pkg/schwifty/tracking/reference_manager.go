@@ -29,6 +29,11 @@ type Trackable interface {
 	WeakRef(NotifyVar *gobject.WeakNotify, DataVar uintptr)
 }
 
+// SetFinalizer assumes ownership of the reference and will drop it
+// once Go has garbage collected our go twin of the object.
+//
+// It will also delete all global callbacks once the underlying C object
+// has been destroyed.
 func SetFinalizer(tag string, widgetToBeFinalized Trackable) {
 	widgetToBeFinalized.Ref()
 	defer widgetToBeFinalized.Unref()
@@ -51,6 +56,18 @@ func SetFinalizer(tag string, widgetToBeFinalized Trackable) {
 
 	if shouldLogLifecycle {
 		logger.Debug("now managing cleanup for object", "ptr", widgetToBeFinalized.GoPointer(), "tag", tag)
+	}
+}
+
+// WatchDestruction does not assume ownership of the reference and will
+// only watch for the underlying C object to be freed to unregister
+// any global callbacks.
+func WatchDestruction(tag string, trackableToBeWatched Trackable) {
+	Track(trackableToBeWatched.GoPointer(), tag)
+	trackableToBeWatched.WeakRef(&onUnref, 0)
+
+	if shouldLogLifecycle {
+		logger.Debug("now watching destruction for object", "ptr", trackableToBeWatched.GoPointer(), "tag", tag)
 	}
 }
 
