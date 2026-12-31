@@ -2,6 +2,7 @@ package routes
 
 import (
 	"context"
+	"log/slog"
 
 	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/router"
@@ -14,9 +15,12 @@ import (
 	"codeberg.org/dergs/tonearm/internal/ui/routes/my_collection"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
 	"codeberg.org/dergs/tonearm/pkg/tidalapi"
+	"codeberg.org/dergs/tonearm/pkg/tonearm"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 	"github.com/infinytum/injector"
 )
+
+var logger = slog.With("module", "routes")
 
 func init() {
 	router.Register("my-collection", MyCollection)
@@ -71,6 +75,9 @@ func MyCollection() *router.Response {
 		tracklist.ArtistsColumn,
 		tracklist.DurationColumn, tracklist.ControlsColumn,
 	)
+	trackList.SetClickHandler(func(_ tonearm.Track, position int) {
+		my_collection.PlayMyTracksFromPosition(position)
+	})
 	for _, track := range trackCollection.Included.Tracks(trackCollection.Data...) {
 		trackList.AddTrack(openapi.NewTrack(track))
 	}

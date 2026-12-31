@@ -24,6 +24,34 @@ import (
 	"github.com/infinytum/injector"
 )
 
+var logger = slog.With("module", "collection")
+
+func makeTracksPaginator() tonearm.Paginator[tonearm.Track] {
+	tidal := injector.MustInject[*tidalapi.TidalAPI]()
+	return openapi.NewPaginator(tidal.OpenAPI.V2.UserCollections.Tracks, "me", func(r *modelopenapi.Response[[]modelopenapi.Relationship]) []tonearm.Track {
+		results := r.Included.Tracks(r.Data...)
+		tracks := make([]tonearm.Track, len(results))
+		for i, track := range results {
+			tracks[i] = openapi.NewTrack(track)
+		}
+		return tracks
+	}, "items.artists", "items.albums.coverArt")
+}
+
+func PlayMyTracksFromPosition(position int) {
+	go func() {
+		// Recreate the paginator to avoid side effects of consuming the pointer
+		paginator := makeTracksPaginator()
+		tracks, err := paginator.GetAll()
+		if err != nil {
+			logger.Error("Couldn't gather the collection tracks")
+			return
+		}
+
+		player.PlayTracklist(&openapi.MyTracksInfo{}, tracks, false, position)
+	}()
+}
+
 func Tracks() *router.Response {
 	logger := slog.With("module", "ui").WithGroup("ui").With("route", "my_collection").WithGroup("my_collection")
 	if !secrets.HasRefreshToken() {
@@ -33,18 +61,15 @@ func Tracks() *router.Response {
 		}
 	}
 
-	tidal := injector.MustInject[*tidalapi.TidalAPI]()
-	paginator := openapi.NewPaginator(tidal.OpenAPI.V2.UserCollections.Tracks, "me", func(r *modelopenapi.Response[[]modelopenapi.Relationship]) []tonearm.Track {
-		results := r.Included.Tracks(r.Data...)
-		tracks := make([]tonearm.Track, len(results))
-		for i, track := range results {
-			tracks[i] = openapi.NewTrack(track)
-		}
-		return tracks
-	}, "items.artists", "items.albums.coverArt")
-
+	paginator := makeTracksPaginator()
 	page, err := pages.NewPaginatedTracklistPage(paginator, func(tl *tracklist.TrackList) schwifty.BaseWidgetable {
-		return tl.HMargin(40).VAlign(gtk.AlignStartValue)
+		tl.SetClickHandler(func(_ tonearm.Track, position int) {
+			PlayMyTracksFromPosition(position)
+		})
+
+		return tl.
+			HMargin(40).
+			VAlign(gtk.AlignStartValue)
 	}, tracklist.CoverColumn, tracklist.TitleAlbumColumn, tracklist.ArtistsColumn, tracklist.DurationColumn, tracklist.ControlsColumn)
 
 	playControlsMenu := gio.NewMenu()
