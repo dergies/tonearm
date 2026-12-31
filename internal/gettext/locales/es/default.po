@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-08-09 21:25+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/tonearm/"
@@ -338,8 +338,8 @@ msgstr "Iniciar sesión en Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Cerrar sesión en Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Sesión iniciada en Last.fm como %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Sesión cerrada en Last.fm"
@@ -709,9 +709,6 @@ msgstr "Actualmente no ha iniciado sesión en Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "Ha iniciado sesión en Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "Ha iniciado sesión en Last.fm como %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr "También puede abrir la página de vinculación con el botón de abajo"
 
@@ -736,6 +733,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "rubiojr https://codeberg.org/rubiojr"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Sesión iniciada en Last.fm como %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "Ha iniciado sesión en Last.fm como %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr "Pista no disponible para streaming, pasando a la siguiente pista"

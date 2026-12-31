@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-09-26 21:32+0000\n"
 "Last-Translator: Xapitonov <xapitonov@noreply.codeberg.org>\n"
 "Language-Team: Russian <https://translate.codeberg.org/projects/tonearm/"
@@ -345,8 +345,8 @@ msgstr "Войти в Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Выйти из Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Выполнен вход в Last.fm как %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Выход из Last.fm выполнен"
@@ -714,9 +714,6 @@ msgstr "В настоящее время вы не вошли в Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "Вы вошли в Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "Вы вошли в Last.fm как %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr "Также можно открыть страницу связывания с помощью кнопки ниже"
 
@@ -741,6 +738,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Сведения о переводчиках"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Выполнен вход в Last.fm как %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "Вы вошли в Last.fm как %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr ""

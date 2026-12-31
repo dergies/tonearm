@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-12-g1ce38cd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-12-30 15:41+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/tonearm/"
@@ -347,8 +347,8 @@ msgstr "Se connecter à Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Se déconnecter de Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Connecté à Last.fm en tant que %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Déconnecté de Last.fm"
@@ -721,9 +721,6 @@ msgstr "Vous n'êtes actuellement pas connecté à Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "Vous êtes connecté à Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "Vous êtes connecté à Last.fm en tant que %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr ""
 "Vous pouvez également ouvrir la page de connexion avec le boouton ci-dessous"
@@ -750,6 +747,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Dråfølin Nattfløyen https://github.com/drafolin"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Connecté à Last.fm en tant que %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "Vous êtes connecté à Last.fm en tant que %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr "Morceau non disponible au streaming, passage au suivant"

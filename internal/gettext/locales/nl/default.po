@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-10-24 20:27+0000\n"
 "Last-Translator: Sietse <sietse@noreply.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/tonearm/"
@@ -339,8 +339,8 @@ msgstr "Log in op Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Log uit op Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Ingelogd op Last.fm als %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Uitgelogd op Last.fm"
@@ -710,9 +710,6 @@ msgstr "U bent niet huidig ingelogd op Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "U bent ingelogd op Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "U bent ingelogd op Last.fm als %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr "U kunt ook de link-pagina openen via de knop hieronder"
 
@@ -738,6 +735,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "vertaal-credits"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Ingelogd op Last.fm als %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "U bent ingelogd op Last.fm als %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr "Nummer niet beschikbaar voor streaming, slaat over"

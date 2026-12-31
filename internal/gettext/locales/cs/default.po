@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-03-10 07:50+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: Czech <https://translate.codeberg.org/projects/tonearm/"
@@ -340,8 +340,8 @@ msgstr "Přihlásit se Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Odhlásit se z Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Přihlášen do Last.fm jako %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Odhlášeno z Last.fm"
@@ -703,9 +703,6 @@ msgstr "Momentálně nejste přihlášeni Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "Jste přihlášeni k odběru novinek Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "Jste přihlášeni do Last.fm jako %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr "Odkazující stránku můžete také otevřít pomocí tlačítka níže"
 
@@ -730,6 +727,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "překladatel-kredity"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Přihlášen do Last.fm jako %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "Jste přihlášeni do Last.fm jako %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr "Skladba není k dispozici pro streamování, přechod na další skladbu"

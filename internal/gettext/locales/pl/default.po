@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-26-g6264155\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-12-30 15:41+0000\n"
 "Last-Translator: Łukasz Horodecki <lukasz@horodecki.net>\n"
 "Language-Team: Polish <https://translate.codeberg.org/projects/tonearm/"
@@ -343,8 +343,8 @@ msgstr "Zaloguj do Last.fm…"
 msgid "Log Out of Last.fm"
 msgstr "Wyloguj z Last.fm"
 
-msgid "Logged in to Last.fm as %s"
-msgstr "Zalogowano do Last.fm jako %s"
+msgid "Logged in to Last.fm"
+msgstr ""
 
 msgid "Logged out of Last.fm"
 msgstr "Wylogowano z Last.fm"
@@ -715,9 +715,6 @@ msgstr "Nie zalogowano do Last.fm"
 msgid "You are logged in to Last.fm"
 msgstr "Zalogowano do Last.fm"
 
-msgid "You are logged in to Last.fm as %s"
-msgstr "Zalogowano do Last.fm jako %s"
-
 msgid "You can also open the linking page using the button below"
 msgstr "Możesz również otworzyć stronę łączenia, klikając przycisk poniżej"
 
@@ -741,6 +738,12 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Łukasz Horodecki https://horodecki.net"
+
+#~ msgid "Logged in to Last.fm as %s"
+#~ msgstr "Zalogowano do Last.fm jako %s"
+
+#~ msgid "You are logged in to Last.fm as %s"
+#~ msgstr "Zalogowano do Last.fm jako %s"
 
 #~ msgid "Track not available for streaming, skipping to next track"
 #~ msgstr "Utwór niedostępny w streamingu, przeskakuję do następnego utworu"

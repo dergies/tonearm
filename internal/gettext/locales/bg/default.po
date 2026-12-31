@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: 2026-02-15 23:06+0000\n"
 "Last-Translator: presi300 <presi300@noreply.codeberg.org>\n"
 "Language-Team: Bulgarian <https://translate.codeberg.org/projects/tonearm/"
@@ -351,7 +351,7 @@ msgstr ""
 msgid "Log Out of Last.fm"
 msgstr ""
 
-msgid "Logged in to Last.fm as %s"
+msgid "Logged in to Last.fm"
 msgstr ""
 
 msgid "Logged out of Last.fm"
@@ -698,9 +698,6 @@ msgid "You are currently not logged in to Last.fm"
 msgstr ""
 
 msgid "You are logged in to Last.fm"
-msgstr ""
-
-msgid "You are logged in to Last.fm as %s"
 msgstr ""
 
 msgid "You can also open the linking page using the button below"
