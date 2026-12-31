@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"log/slog"
 
 	"codeberg.org/dergs/tonearm/internal/features/scrobbling"
@@ -211,16 +210,7 @@ func buildPreferencesScrobbling(dialog *adw.PreferencesDialog) adwbindings.Prefe
 							actionRowRef.Use(func(obj *gtk.Widget) {
 								ar := adw.ActionRowNewFromInternalPtr(obj.Ptr)
 								ar.SetTitle(gettext.Get("Log Out of Last.fm"))
-
-								if user, err := scrobbling.LastFmScrobbler.Client.User.SelfInfo(); err != nil {
-									slog.Error("error while fetching Last.fm user", "error", err, "component", "window_preferences")
-									ar.SetSubtitle(gettext.Get("You are logged in to Last.fm"))
-								} else {
-									ar.SetSubtitle(fmt.Sprintf(
-										gettext.Get("You are logged in to Last.fm as %s"),
-										user.Name,
-									))
-								}
+								ar.SetSubtitle(gettext.Get("You are logged in to Last.fm"))
 							})
 						} else {
 							actionRowRef.Use(func(obj *gtk.Widget) {
@@ -236,9 +226,8 @@ func buildPreferencesScrobbling(dialog *adw.PreferencesDialog) adwbindings.Prefe
 				ActionSuffix(
 					Button().
 						IconName("key-login-symbolic").
-						ConnectConstruct(func(b *gtk.Button) {
-							buttonRef := weak.NewWidgetRef(b)
-
+						ConnectRealize(func(widget gtk.Widget) {
+							buttonRef := weak.NewWidgetRef(&widget)
 							isLastFmLoggedIn.On(func(loggedIn bool) bool {
 								if loggedIn {
 									schwifty.OnMainThreadOncePure(func() {
@@ -293,6 +282,7 @@ func buildPreferencesScrobbling(dialog *adw.PreferencesDialog) adwbindings.Prefe
 												dialog := adw.PreferencesDialogNewFromInternalPtr(obj.Ptr)
 
 												toast := adw.NewToast(gettext.Get("An error occurred while logging in to Last.fm"))
+												slog.Error(err.Error())
 												toast.SetTimeout(3)
 												dialog.AddToast(toast)
 											})
@@ -301,14 +291,9 @@ func buildPreferencesScrobbling(dialog *adw.PreferencesDialog) adwbindings.Prefe
 										isLastFmLoggedIn.Set(true)
 										schwifty.OnMainThreadOncePure(func() {
 											dialogRef.Use(func(obj *gtk.Widget) {
-												user, err := scrobbling.LastFmScrobbler.Client.User.SelfInfo()
-												if err != nil {
-													return
-												}
-
 												dialog := adw.PreferencesDialogNewFromInternalPtr(obj.Ptr)
 
-												toast := adw.NewToast(fmt.Sprintf(gettext.Get("Logged in to Last.fm as %s"), user.Name))
+												toast := adw.NewToast(gettext.Get("Logged in to Last.fm"))
 												toast.SetTimeout(3)
 												dialog.AddToast(toast)
 											})

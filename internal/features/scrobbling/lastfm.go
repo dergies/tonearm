@@ -110,12 +110,9 @@ func (scrobbler *LastFm) Configure() (completed bool, err error) {
 	}
 
 	settings.Scrobbling().SetLastFMToken(scrobbler.Client.SessionKey)
-	user, err := scrobbler.Client.User.SelfInfo()
-	if err != nil {
-		return false, err
-	}
 
-	logger.Info("Last.fm configured", "username", user.Name)
+	// We don't have the user info endpoint anymore, therefore we just trust that the token is correct.
+	logger.Info("Last.fm configured")
 
 	return true, nil
 }
@@ -136,13 +133,9 @@ func (scrobbler *LastFm) IsConfigured() bool {
 		logger.Debug("skipping Last.fm because it doesn't have a session key")
 		return false
 	}
-	user, err := scrobbler.Client.User.SelfInfo()
-	if err != nil {
-		logger.Error("error while fetching user", "error", err)
-		return false
-	}
 
-	return user != nil
+	// We don't have an endpoint to query safely to figure out whether the scrobbler is configured anymore.
+	return true
 }
 
 func (scrobbler *LastFm) GetName() string {
