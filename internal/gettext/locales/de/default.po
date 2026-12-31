@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:25+0100\n"
+"POT-Creation-Date: 2026-12-31 03:49+0100\n"
 "PO-Revision-Date: 2026-08-11 02:56+0000\n"
 "Last-Translator: NilaTheDragon <nilathedragon@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/tonearm/"
@@ -182,6 +182,9 @@ msgstr "Zurück"
 msgid "Background Activity"
 msgstr "Hintergrundaktivität"
 
+msgid "Background Playback"
+msgstr ""
+
 msgid "Base URLs"
 msgstr "Basis-URLs"
 
@@ -258,6 +261,11 @@ msgstr "Wiederholungsmodus Deaktivieren"
 msgid "Disable Shuffle"
 msgstr "Zufallswiedergabe Deaktivieren"
 
+msgid ""
+"Don't have a TIDAL account? You can still try the app and enjoy song "
+"previews of up to 30 seconds to see if it's for you."
+msgstr ""
+
 msgid "Don't show again"
 msgstr "Nicht erneut anzeigen"
 
@@ -293,6 +301,9 @@ msgstr "Feed"
 
 msgid "For example, Fox Stevenson"
 msgstr "Zum Beispiel, Fox Stevenson"
+
+msgid "Gapless playback"
+msgstr ""
 
 msgid "General"
 msgstr "Allgemein"
@@ -356,6 +367,9 @@ msgstr "Niedrig (96 kbps)"
 
 msgid "Lyrics"
 msgstr "Songtext"
+
+msgid "MPRIS integration"
+msgstr ""
 
 msgid "Main Menu"
 msgstr "Hauptmenü"
@@ -565,6 +579,9 @@ msgstr "Scanne diesen QR Code um dich bei TIDAL anzumelden"
 msgid "Scrobbling"
 msgstr "Scrobbling"
 
+msgid "Scrobbling to ListenBrainz and Last.fm"
+msgstr ""
+
 msgid "Scroll to the Left"
 msgstr "Nach links scrollen"
 
@@ -629,6 +646,9 @@ msgstr ""
 "Tippe in der Suchleiste um nach Songs, Künstlern, Alben oder Playlists zu "
 "suchen"
 
+msgid "Stream your favorite music"
+msgstr ""
+
 msgid "Sync with Track"
 msgstr "Mit Titel Synchronisieren"
 
@@ -672,6 +692,17 @@ msgstr "Heute"
 msgid "Toggle Sidebar"
 msgstr "Seitenleiste ein/ausklappen"
 
+msgid "Tonearm displaying the public, unauthenticated home page"
+msgstr ""
+
+msgid "Tonearm showing the explore page"
+msgstr ""
+
+msgid ""
+"Tonearm showing the search page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Track"
 msgstr "Titel"
 
@@ -705,6 +736,13 @@ msgstr "Alles"
 
 msgid "Volume"
 msgstr "Lautstärke"
+
+msgid ""
+"With Tonearm you are able to play tracks at their highest quality, explore "
+"new tracks using discovery mixes or the explore tab or just enjoy the songs "
+"you already know you love from your collection. Just like you would expect "
+"from the real app. Tonearm also has some additional features such as"
+msgstr ""
 
 msgid "You are currently not logged in to Last.fm"
 msgstr "Du bist derzeit nicht bei Last.fm angemeldet"

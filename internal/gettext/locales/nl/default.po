@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:25+0100\n"
+"POT-Creation-Date: 2026-12-31 03:49+0100\n"
 "PO-Revision-Date: 2026-10-24 20:27+0000\n"
 "Last-Translator: Sietse <sietse@noreply.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/tonearm/"
@@ -176,6 +176,9 @@ msgstr "Terug"
 msgid "Background Activity"
 msgstr "Achtergrond Activiteit"
 
+msgid "Background Playback"
+msgstr ""
+
 msgid "Base URLs"
 msgstr ""
 
@@ -253,6 +256,11 @@ msgstr "Zet Herhalen uit"
 msgid "Disable Shuffle"
 msgstr "Zet husselen uit"
 
+msgid ""
+"Don't have a TIDAL account? You can still try the app and enjoy song "
+"previews of up to 30 seconds to see if it's for you."
+msgstr ""
+
 #, fuzzy
 msgid "Don't show again"
 msgstr "Niet meer tonen"
@@ -289,6 +297,9 @@ msgstr ""
 
 msgid "For example, Fox Stevenson"
 msgstr "Bijvoorbeeld, Frans Duijts"
+
+msgid "Gapless playback"
+msgstr ""
 
 #, fuzzy
 msgid "General"
@@ -356,6 +367,9 @@ msgstr ""
 
 msgid "Lyrics"
 msgstr "Songtekst"
+
+msgid "MPRIS integration"
+msgstr ""
 
 msgid "Main Menu"
 msgstr "Hoofdmenu"
@@ -563,6 +577,9 @@ msgstr "Scan deze QR code om in te loggen tot uw TIDAL account"
 msgid "Scrobbling"
 msgstr ""
 
+msgid "Scrobbling to ListenBrainz and Last.fm"
+msgstr ""
+
 msgid "Scroll to the Left"
 msgstr "Scroll naar links"
 
@@ -627,6 +644,9 @@ msgstr ""
 "Begin te typen in de zoekbalk om te zoeken naar nummers, artiesten, albums, "
 "of afspeellijsten"
 
+msgid "Stream your favorite music"
+msgstr ""
+
 msgid "Sync with Track"
 msgstr "Synchroniseer met Nummer"
 
@@ -671,6 +691,17 @@ msgstr "Vandaag"
 msgid "Toggle Sidebar"
 msgstr "Zijbalk wel-/niet-laten zien"
 
+msgid "Tonearm displaying the public, unauthenticated home page"
+msgstr ""
+
+msgid "Tonearm showing the explore page"
+msgstr ""
+
+msgid ""
+"Tonearm showing the search page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Track"
 msgstr "Nummer"
 
@@ -702,6 +733,13 @@ msgid "View All"
 msgstr "Zie alle"
 
 msgid "Volume"
+msgstr ""
+
+msgid ""
+"With Tonearm you are able to play tracks at their highest quality, explore "
+"new tracks using discovery mixes or the explore tab or just enjoy the songs "
+"you already know you love from your collection. Just like you would expect "
+"from the real app. Tonearm also has some additional features such as"
 msgstr ""
 
 msgid "You are currently not logged in to Last.fm"
