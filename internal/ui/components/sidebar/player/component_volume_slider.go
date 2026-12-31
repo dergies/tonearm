@@ -44,6 +44,18 @@ func controlsVolumeSlider() schwifty.Popover {
 			HExpand(true).
 			CSS(`scale:active { background-color: transparent; }`).
 			BindValue(volumeState).
+			Controller(func() *gtk.EventController {
+				ctrl := gtk.NewEventControllerScroll(gtk.EventControllerScrollVerticalValue | gtk.EventControllerScrollPhysicalDirectionValue)
+				ctrl.ConnectScroll(new(func(_ gtk.EventControllerScroll, dx, dy float64) bool {
+					val := volumeState.Value() - dy/10
+					val = math.Min(val, 1)
+					val = math.Max(val, 0)
+
+					player.SetVolume(math.Pow(val, 3))
+					return true
+				}))
+				return &ctrl.EventController
+			}()).
 			ConnectChangeValue(func(r gtk.Range, st gtk.ScrollType, value float64) bool {
 				// Cube the value to account for the logarithmic nature of human volume perception
 				player.SetVolume(math.Pow(value, 3))
