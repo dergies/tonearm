@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"encoding/xml"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -32,7 +33,7 @@ type Reference struct {
 func main() {
 	if len(os.Args) > 1 && (os.Args[1] == "-h" || os.Args[1] == "--help") {
 		fmt.Println("Usage: go run main.go [output_file]")
-		fmt.Println("Scans Go files for gettext.Get and gettext.GetN calls and generates a POT file")
+		fmt.Println("Generates a POT file from Go gettext calls and AppStream metadata")
 		fmt.Println("Default output: messages.pot")
 		os.Exit(0)
 	}
@@ -48,9 +49,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	messages, err := scanGoFiles(projectRoot)
+	messages, err := scanMessages(projectRoot)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error scanning Go files: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error scanning messages: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -93,7 +94,45 @@ func findProjectRoot() (string, error) {
 	return "", fmt.Errorf("go.mod not found in current directory or any parent directory")
 }
 
-func scanGoFiles(root string) ([]Message, error) {
+const metainfoFile = "build/dev.dergs.Tonearm.metainfo.xml"
+
+func extractMetainfo(r io.Reader) ([]Message, error) {
+	decoder := xml.NewDecoder(r)
+	var path []string
+	var messages []Message
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			return messages, nil
+		}
+		if err != nil {
+			return nil, err
+		}
+		switch elem := token.(type) {
+		case xml.StartElement:
+			path = append(path, elem.Name.Local)
+			switch strings.Join(path, "/") {
+			case "component/summary", "component/description/p",
+				"component/description/ul/li", "component/description/ol/li",
+				"component/screenshots/screenshot/caption":
+				line, _ := decoder.InputPos()
+				var text string
+				if err := decoder.DecodeElement(&text, &elem); err != nil {
+					return nil, err
+				}
+				path = path[:len(path)-1]
+				// Match the whitespace normalization used by msgfmt --xml.
+				if id := strings.Join(strings.Fields(text), " "); id != "" {
+					messages = append(messages, Message{ID: id, References: []Reference{{File: metainfoFile, Line: line}}})
+				}
+			}
+		case xml.EndElement:
+			path = path[:len(path)-1]
+		}
+	}
+}
+
+func scanMessages(root string) ([]Message, error) {
 	var messages []Message
 	messageMap := make(map[string]Message)
 
@@ -109,13 +148,25 @@ func scanGoFiles(root string) ([]Message, error) {
 			}
 		}
 
-		if !strings.HasSuffix(path, ".go") {
-			return nil
-		}
-
-		fileMessages, err := extractMessages(path, root)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: error processing %s: %v\n", path, err)
+		var fileMessages []Message
+		switch {
+		case path == filepath.Join(root, metainfoFile):
+			file, err := os.Open(path)
+			if err != nil {
+				return err
+			}
+			defer file.Close()
+			fileMessages, err = extractMetainfo(file)
+			if err != nil {
+				return fmt.Errorf("%s: %w", path, err)
+			}
+		case strings.HasSuffix(path, ".go"):
+			fileMessages, err = extractMessages(path, root)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "Warning: error processing %s: %v\n", path, err)
+				return nil
+			}
+		default:
 			return nil
 		}
 

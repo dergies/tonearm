@@ -48,6 +48,7 @@
               with pkgs;
               [
                 appstream
+                gettext
                 delve
                 go_1_26
                 gopls
@@ -102,6 +103,7 @@
           nativeBuildInputs = with pkgs; [
             pkg-config
             copyDesktopItems
+            gettext
             makeWrapper
             wrapGAppsHook4
           ];
@@ -139,6 +141,8 @@
             install -Dm644 internal/icons/hicolor/128x128/apps/dev.dergs.Tonearm.png -t $out/share/icons/hicolor/128x128/apps
             install -Dm644 internal/icons/hicolor/symbolic/apps/dev.dergs.Tonearm-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
             install -Dm644 internal/settings/dev.dergs.Tonearm.gschema.xml -t $out/share/glib-2.0/schemas
+            sh build/merge-metainfo.sh dev.dergs.Tonearm.metainfo.xml
+            install -Dm644 dev.dergs.Tonearm.metainfo.xml -t $out/share/metainfo
             glib-compile-schemas $out/share/glib-2.0/schemas
           '';
 

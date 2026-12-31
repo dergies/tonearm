@@ -25,6 +25,18 @@ Whenever possible implement any UI components using the Schwifty UI library. Ton
 ## Updating App Metadata & Screenshots
 When contributing to Tonearm, please ensure that you update the app metadata and screenshots accordingly. This includes updating the app icon, splash screen, and any other visual elements that may be affected by your changes.
 
+### Translating AppStream metadata
+
+After editing the summary, description, or screenshot captions in `build/dev.dergs.Tonearm.metainfo.xml`, run `go generate ./internal/gettext` to refresh the translation template. Translate these entries in the same Weblate catalog as the app. Use XML escapes such as `&amp;` for literal ampersands in metadata translations.
+
+Flatpak and Nix merge the translations during packaging. To check the result locally, run the following from the repository root in the Nix development shell.
+
+```sh
+output=$(mktemp -d)/dev.dergs.Tonearm.metainfo.xml
+sh build/merge-metainfo.sh "$output"
+appstreamcli validate --no-net "$output"
+```
+
 ### Screenshots
 We aim to make screenshots follow the recommendations by [Flatpak](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines/quality-guidelines#screenshots) and [GNOME](https://gitlab.gnome.org/GNOME/Initiatives/-/wikis/Update-App-Screenshots). Some important recommendations include:
 

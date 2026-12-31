@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: v1.5.1-33-g4264718\n"
+"Project-Id-Version: v1.5.1-38-gc56c49a\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:25+0100\n"
+"POT-Creation-Date: 2026-12-31 03:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 msgid "API Base URL"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:40
+#: internal/ui/window_sidebar.go:39
 msgid "About Tonearm"
 msgstr ""
 
@@ -223,6 +223,10 @@ msgstr ""
 msgid "Background Activity"
 msgstr ""
 
+#: build/dev.dergs.Tonearm.metainfo.xml:12
+msgid "Background Playback"
+msgstr ""
+
 #: internal/ui/window_preferences.go:101
 msgid "Base URLs"
 msgstr ""
@@ -319,6 +323,10 @@ msgstr ""
 msgid "Disable Shuffle"
 msgstr ""
 
+#: build/dev.dergs.Tonearm.metainfo.xml:17
+msgid "Don't have a TIDAL account? You can still try the app and enjoy song previews of up to 30 seconds to see if it's for you."
+msgstr ""
+
 #: internal/ui/window_popups.go:21
 msgid "Don't show again"
 msgstr ""
@@ -364,12 +372,16 @@ msgstr ""
 #: internal/ui/routes/feed.go:107
 #: internal/ui/routes/feed.go:192
 #: internal/ui/routes/feed.go:247
-#: internal/ui/window_sidebar.go:98
+#: internal/ui/window_sidebar.go:54
 msgid "Feed"
 msgstr ""
 
 #: internal/ui/routes/search.go:33
 msgid "For example, Fox Stevenson"
+msgstr ""
+
+#: build/dev.dergs.Tonearm.metainfo.xml:13
+msgid "Gapless playback"
 msgstr ""
 
 #: internal/ui/window_preferences.go:106
@@ -400,7 +412,7 @@ msgid "Internal Error"
 msgstr ""
 
 #: internal/ui/window_shortcuts.go:15
-#: internal/ui/window_sidebar.go:38
+#: internal/ui/window_sidebar.go:37
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -457,12 +469,16 @@ msgstr ""
 msgid "Low (96 kbps)"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:106
+#: internal/ui/window_sidebar.go:114
 msgid "Lyrics"
 msgstr ""
 
+#: build/dev.dergs.Tonearm.metainfo.xml:14
+msgid "MPRIS integration"
+msgstr ""
+
 #: internal/ui/window_shortcuts.go:14
-#: internal/ui/window_sidebar.go:65
+#: internal/ui/window_sidebar.go:98
 msgid "Main Menu"
 msgstr ""
 
@@ -666,7 +682,7 @@ msgstr ""
 msgid "Playback quality saved. Changes will be applied on next track change"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:105
+#: internal/ui/window_sidebar.go:113
 msgid "Player"
 msgstr ""
 
@@ -698,7 +714,7 @@ msgid "Please sign in to view your feed"
 msgstr ""
 
 #: internal/ui/window_shortcuts.go:16
-#: internal/ui/window_sidebar.go:39
+#: internal/ui/window_sidebar.go:38
 msgid "Preferences"
 msgstr ""
 
@@ -710,13 +726,13 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:107
+#: internal/ui/window_sidebar.go:115
 msgid "Queue"
 msgstr ""
 
 #: internal/features/systray/systray.go:69
 #: internal/ui/window_shortcuts.go:12
-#: internal/ui/window_sidebar.go:41
+#: internal/ui/window_sidebar.go:40
 msgid "Quit"
 msgstr ""
 
@@ -755,6 +771,10 @@ msgstr ""
 msgid "Scrobbling"
 msgstr ""
 
+#: build/dev.dergs.Tonearm.metainfo.xml:15
+msgid "Scrobbling to ListenBrainz and Last.fm"
+msgstr ""
+
 #: internal/ui/components/horizontal_list/horizontal_list.go:73
 msgid "Scroll to the Left"
 msgstr ""
@@ -770,7 +790,7 @@ msgstr ""
 #: internal/ui/routes/search/search.go:12
 #: internal/ui/routes/search/tracks.go:38
 #: internal/ui/window_shortcuts.go:20
-#: internal/ui/window_sidebar.go:59
+#: internal/ui/window_sidebar.go:92
 msgid "Search"
 msgstr ""
 
@@ -786,7 +806,7 @@ msgstr ""
 msgid "Secret Service Unavailable"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:37
+#: internal/ui/window_sidebar.go:36
 msgid "Set as Default Page"
 msgstr ""
 
@@ -815,12 +835,12 @@ msgid "Sign In"
 msgstr ""
 
 #: internal/ui/components/auth_required.go:17
-#: internal/ui/window_sidebar.go:36
-#: internal/ui/window_sidebar.go:48
+#: internal/ui/window_sidebar.go:35
+#: internal/ui/window_sidebar.go:47
 msgid "Sign In…"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:46
+#: internal/ui/window_sidebar.go:45
 msgid "Sign Out"
 msgstr ""
 
@@ -842,6 +862,10 @@ msgstr ""
 
 #: internal/ui/routes/search/search.go:13
 msgid "Start typing in the search bar to search for songs, artists, albums or playlists"
+msgstr ""
+
+#: build/dev.dergs.Tonearm.metainfo.xml:6
+msgid "Stream your favorite music"
 msgstr ""
 
 #: internal/ui/components/sidebar/lyrics/lyrics_view.go:63
@@ -889,6 +913,18 @@ msgstr ""
 msgid "Toggle Sidebar"
 msgstr ""
 
+#: build/dev.dergs.Tonearm.metainfo.xml:298
+msgid "Tonearm displaying the public, unauthenticated home page"
+msgstr ""
+
+#: build/dev.dergs.Tonearm.metainfo.xml:304
+msgid "Tonearm showing the explore page"
+msgstr ""
+
+#: build/dev.dergs.Tonearm.metainfo.xml:310
+msgid "Tonearm showing the search page, while displaying the lyrics of the current song"
+msgstr ""
+
 #: internal/settings/playback.go:24
 msgid "Track"
 msgstr ""
@@ -924,6 +960,10 @@ msgstr ""
 
 #: internal/ui/components/sidebar/player/component_volume_slider.go:69
 msgid "Volume"
+msgstr ""
+
+#: build/dev.dergs.Tonearm.metainfo.xml:8
+msgid "With Tonearm you are able to play tracks at their highest quality, explore new tracks using discovery mixes or the explore tab or just enjoy the songs you already know you love from your collection. Just like you would expect from the real app. Tonearm also has some additional features such as"
 msgstr ""
 
 #: internal/ui/window_preferences.go:202
