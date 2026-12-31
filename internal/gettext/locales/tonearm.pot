@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: v1.5.1-30-g5856b2b\n"
+"Project-Id-Version: v1.5.1-33-g4264718\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:04+0100\n"
+"POT-Creation-Date: 2026-12-31 03:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,11 +40,11 @@ msgstr[1] ""
 msgid "%s and %s"
 msgstr ""
 
-#: internal/ui/window_preferences.go:82
+#: internal/ui/window_preferences.go:81
 msgid "API Base URL"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:35
+#: internal/ui/window_sidebar.go:40
 msgid "About Tonearm"
 msgstr ""
 
@@ -92,51 +92,51 @@ msgstr ""
 msgid "Albums"
 msgstr ""
 
-#: internal/ui/window_preferences.go:21
+#: internal/ui/window_preferences.go:20
 msgid "Allow Background Activity"
 msgstr ""
 
-#: internal/ui/window_preferences.go:141
+#: internal/ui/window_preferences.go:140
 msgid "Allow Media Card Images"
 msgstr ""
 
-#: internal/ui/window_preferences.go:147
+#: internal/ui/window_preferences.go:146
 msgid "Allow Shortcut Images"
 msgstr ""
 
-#: internal/ui/window_preferences.go:142
+#: internal/ui/window_preferences.go:141
 msgid "Allow Tonearm to load images for media card buttons"
 msgstr ""
 
-#: internal/ui/window_preferences.go:148
+#: internal/ui/window_preferences.go:147
 msgid "Allow Tonearm to load images for shortcut buttons"
 msgstr ""
 
-#: internal/ui/window_preferences.go:154
+#: internal/ui/window_preferences.go:153
 msgid "Allow Tonearm to load images for tracklists with the cover column"
 msgstr ""
 
-#: internal/ui/window_preferences.go:160
+#: internal/ui/window_preferences.go:159
 msgid "Allow Tonearm to retain recently loaded images in memory to improve performance and reduce network traffic (estimated 50 MiB limit)"
 msgstr ""
 
-#: internal/ui/window_preferences.go:22
+#: internal/ui/window_preferences.go:21
 msgid "Allow Tonearm to run in the background by hiding the player window instead of quitting the application"
 msgstr ""
 
-#: internal/ui/window_preferences.go:197
+#: internal/ui/window_preferences.go:196
 msgid "Allow Tonearm to send scrobbling data to Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:177
+#: internal/ui/window_preferences.go:176
 msgid "Allow Tonearm to send scrobbling data to ListenBrainz"
 msgstr ""
 
-#: internal/ui/window_preferences.go:115
+#: internal/ui/window_preferences.go:114
 msgid "Allow Tonearm to start a mix with the current playing song when you're at the end of an album/queue"
 msgstr ""
 
-#: internal/ui/window_preferences.go:153
+#: internal/ui/window_preferences.go:152
 msgid "Allow Tracklist Images"
 msgstr ""
 
@@ -144,11 +144,11 @@ msgstr ""
 msgid "An error occurred while fetching the track mix"
 msgstr ""
 
-#: internal/ui/window_preferences.go:295
+#: internal/ui/window_preferences.go:284
 msgid "An error occurred while logging in to Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:270
+#: internal/ui/window_preferences.go:259
 msgid "An error occurred while logging out of Last.fm"
 msgstr ""
 
@@ -203,7 +203,7 @@ msgstr ""
 msgid "Artists"
 msgstr ""
 
-#: internal/ui/window_preferences.go:87
+#: internal/ui/window_preferences.go:86
 msgid "Auth Base URL"
 msgstr ""
 
@@ -219,11 +219,11 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: internal/ui/window_preferences.go:59
+#: internal/ui/window_preferences.go:58
 msgid "Background Activity"
 msgstr ""
 
-#: internal/ui/window_preferences.go:102
+#: internal/ui/window_preferences.go:101
 msgid "Base URLs"
 msgstr ""
 
@@ -231,7 +231,7 @@ msgstr ""
 msgid "Basic Shortcuts"
 msgstr ""
 
-#: internal/ui/window_preferences.go:159
+#: internal/ui/window_preferences.go:158
 msgid "Cache Images"
 msgstr ""
 
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Cancel Login"
 msgstr ""
 
-#: internal/ui/window_preferences.go:127
+#: internal/ui/window_preferences.go:126
 msgid "Choose whether Tonearm should prefer album replay gain, track replay gain or decide automatically"
 msgstr ""
 
@@ -255,31 +255,31 @@ msgstr ""
 msgid "Collection"
 msgstr ""
 
-#: internal/ui/window_preferences.go:324
+#: internal/ui/window_preferences.go:309
 msgid "Configure Tonearm to send scrobbling data to Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:193
+#: internal/ui/window_preferences.go:192
 msgid "Configure Tonearm to send scrobbling data to ListenBrainz"
 msgstr ""
 
-#: internal/ui/window_preferences.go:103
+#: internal/ui/window_preferences.go:102
 msgid "Configure the base URLs for TIDAL"
 msgstr ""
 
-#: internal/ui/window_preferences.go:164
+#: internal/ui/window_preferences.go:163
 msgid "Configure the behaviour of Tonearm regarding images"
 msgstr ""
 
-#: internal/ui/window_preferences.go:133
+#: internal/ui/window_preferences.go:132
 msgid "Configure the behaviour of Tonearm regarding playback"
 msgstr ""
 
-#: internal/ui/window_preferences.go:78
+#: internal/ui/window_preferences.go:77
 msgid "Configure the behaviour of Tonearm when navigating between pages"
 msgstr ""
 
-#: internal/ui/window_preferences.go:60
+#: internal/ui/window_preferences.go:59
 msgid "Configure the behaviour of Tonearm when running in the background"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Copy URL"
 msgstr ""
 
-#: internal/ui/window_preferences.go:63
+#: internal/ui/window_preferences.go:62
 msgid "Default Page"
 msgstr ""
 
@@ -327,15 +327,15 @@ msgstr ""
 msgid "EP by %s"
 msgstr ""
 
-#: internal/ui/window_preferences.go:114
+#: internal/ui/window_preferences.go:113
 msgid "Enable Autoplay"
 msgstr ""
 
-#: internal/ui/window_preferences.go:196
+#: internal/ui/window_preferences.go:195
 msgid "Enable Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:176
+#: internal/ui/window_preferences.go:175
 msgid "Enable ListenBrainz"
 msgstr ""
 
@@ -364,7 +364,7 @@ msgstr ""
 #: internal/ui/routes/feed.go:107
 #: internal/ui/routes/feed.go:192
 #: internal/ui/routes/feed.go:247
-#: internal/ui/window_sidebar.go:68
+#: internal/ui/window_sidebar.go:98
 msgid "Feed"
 msgstr ""
 
@@ -372,7 +372,7 @@ msgstr ""
 msgid "For example, Fox Stevenson"
 msgstr ""
 
-#: internal/ui/window_preferences.go:107
+#: internal/ui/window_preferences.go:106
 msgid "General"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgstr ""
 msgid "High"
 msgstr ""
 
-#: internal/ui/window_preferences.go:71
+#: internal/ui/window_preferences.go:70
 msgid "History Length"
 msgstr ""
 
@@ -390,7 +390,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: internal/ui/window_preferences.go:164
+#: internal/ui/window_preferences.go:163
 msgid "Images"
 msgstr ""
 
@@ -400,7 +400,7 @@ msgid "Internal Error"
 msgstr ""
 
 #: internal/ui/window_shortcuts.go:15
-#: internal/ui/window_sidebar.go:33
+#: internal/ui/window_sidebar.go:38
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -416,11 +416,11 @@ msgstr ""
 msgid "Last Week"
 msgstr ""
 
-#: internal/ui/window_preferences.go:182
+#: internal/ui/window_preferences.go:181
 msgid "ListenBrainz API Token"
 msgstr ""
 
-#: internal/ui/window_preferences.go:187
+#: internal/ui/window_preferences.go:186
 msgid "ListenBrainz API URL"
 msgstr ""
 
@@ -428,20 +428,20 @@ msgstr ""
 msgid "Loading Lyrics"
 msgstr ""
 
-#: internal/ui/window_preferences.go:202
-#: internal/ui/window_preferences.go:228
+#: internal/ui/window_preferences.go:201
+#: internal/ui/window_preferences.go:218
 msgid "Log In to Last.fm…"
 msgstr ""
 
-#: internal/ui/window_preferences.go:213
+#: internal/ui/window_preferences.go:212
 msgid "Log Out of Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:311
-msgid "Logged in to Last.fm as %s"
+#: internal/ui/window_preferences.go:296
+msgid "Logged in to Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:281
+#: internal/ui/window_preferences.go:270
 msgid "Logged out of Last.fm"
 msgstr ""
 
@@ -457,12 +457,12 @@ msgstr ""
 msgid "Low (96 kbps)"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:76
+#: internal/ui/window_sidebar.go:106
 msgid "Lyrics"
 msgstr ""
 
 #: internal/ui/window_shortcuts.go:14
-#: internal/ui/window_sidebar.go:60
+#: internal/ui/window_sidebar.go:65
 msgid "Main Menu"
 msgstr ""
 
@@ -470,11 +470,11 @@ msgstr ""
 msgid "Max"
 msgstr ""
 
-#: internal/ui/window_preferences.go:72
+#: internal/ui/window_preferences.go:71
 msgid "Maximum history length before dropping old entries"
 msgstr ""
 
-#: internal/ui/window_preferences.go:40
+#: internal/ui/window_preferences.go:39
 msgid "Monochrome System Tray Icon"
 msgstr ""
 
@@ -557,7 +557,7 @@ msgstr ""
 msgid "Navigation"
 msgstr ""
 
-#: internal/ui/window_preferences.go:77
+#: internal/ui/window_preferences.go:76
 msgid "Navigation Behaviour"
 msgstr ""
 
@@ -601,7 +601,7 @@ msgid ""
 "Please install a secret service provider such as GNOME Keyring or KDE Wallet."
 msgstr ""
 
-#: internal/ui/window_preferences.go:120
+#: internal/ui/window_preferences.go:119
 msgid "Normalize Volume"
 msgstr ""
 
@@ -625,11 +625,11 @@ msgstr ""
 msgid "Open Tonearm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:35
+#: internal/ui/window_preferences.go:34
 msgid "Open or quit Tonearm from the system tray"
 msgstr ""
 
-#: internal/ui/window_preferences.go:92
+#: internal/ui/window_preferences.go:91
 msgid "OpenAPI Base URL"
 msgstr ""
 
@@ -637,7 +637,7 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
-#: internal/ui/window_preferences.go:165
+#: internal/ui/window_preferences.go:164
 msgid "Performance"
 msgstr ""
 
@@ -657,8 +657,8 @@ msgstr ""
 msgid "Play Album"
 msgstr ""
 
+#: internal/ui/window_preferences.go:132
 #: internal/ui/window_preferences.go:133
-#: internal/ui/window_preferences.go:134
 msgid "Playback"
 msgstr ""
 
@@ -666,7 +666,7 @@ msgstr ""
 msgid "Playback quality saved. Changes will be applied on next track change"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:75
+#: internal/ui/window_sidebar.go:105
 msgid "Player"
 msgstr ""
 
@@ -698,11 +698,11 @@ msgid "Please sign in to view your feed"
 msgstr ""
 
 #: internal/ui/window_shortcuts.go:16
-#: internal/ui/window_sidebar.go:34
+#: internal/ui/window_sidebar.go:39
 msgid "Preferences"
 msgstr ""
 
-#: internal/ui/window_preferences.go:126
+#: internal/ui/window_preferences.go:125
 msgid "Preferred Replay Gain"
 msgstr ""
 
@@ -710,13 +710,13 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:77
+#: internal/ui/window_sidebar.go:107
 msgid "Queue"
 msgstr ""
 
 #: internal/features/systray/systray.go:69
 #: internal/ui/window_shortcuts.go:12
-#: internal/ui/window_sidebar.go:36
+#: internal/ui/window_sidebar.go:41
 msgid "Quit"
 msgstr ""
 
@@ -743,7 +743,7 @@ msgstr ""
 msgid "Repeat Track"
 msgstr ""
 
-#: internal/ui/window_preferences.go:97
+#: internal/ui/window_preferences.go:96
 msgid "Resources Base URL"
 msgstr ""
 
@@ -751,7 +751,7 @@ msgstr ""
 msgid "Scan this QR code to sign into your TIDAL account"
 msgstr ""
 
-#: internal/ui/window_preferences.go:325
+#: internal/ui/window_preferences.go:310
 msgid "Scrobbling"
 msgstr ""
 
@@ -770,7 +770,7 @@ msgstr ""
 #: internal/ui/routes/search/search.go:12
 #: internal/ui/routes/search/tracks.go:38
 #: internal/ui/window_shortcuts.go:20
-#: internal/ui/window_sidebar.go:54
+#: internal/ui/window_sidebar.go:59
 msgid "Search"
 msgstr ""
 
@@ -786,7 +786,7 @@ msgstr ""
 msgid "Secret Service Unavailable"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:32
+#: internal/ui/window_sidebar.go:37
 msgid "Set as Default Page"
 msgstr ""
 
@@ -794,11 +794,11 @@ msgstr ""
 msgid "Set current page as default"
 msgstr ""
 
-#: internal/ui/window_preferences.go:121
+#: internal/ui/window_preferences.go:120
 msgid "Set the same volume for all tracks"
 msgstr ""
 
-#: internal/ui/window_preferences.go:34
+#: internal/ui/window_preferences.go:33
 msgid "Show System Tray Icon"
 msgstr ""
 
@@ -815,12 +815,12 @@ msgid "Sign In"
 msgstr ""
 
 #: internal/ui/components/auth_required.go:17
-#: internal/ui/window_sidebar.go:31
-#: internal/ui/window_sidebar.go:43
+#: internal/ui/window_sidebar.go:36
+#: internal/ui/window_sidebar.go:48
 msgid "Sign In…"
 msgstr ""
 
-#: internal/ui/window_sidebar.go:41
+#: internal/ui/window_sidebar.go:46
 msgid "Sign Out"
 msgstr ""
 
@@ -848,11 +848,11 @@ msgstr ""
 msgid "Sync with Track"
 msgstr ""
 
-#: internal/ui/window_preferences.go:105
+#: internal/ui/window_preferences.go:104
 msgid "TIDAL Settings"
 msgstr ""
 
-#: internal/ui/window_preferences.go:106
+#: internal/ui/window_preferences.go:105
 msgid "TIDAL-specific settings for advanced users"
 msgstr ""
 
@@ -913,7 +913,7 @@ msgstr ""
 msgid "Unsupported activity"
 msgstr ""
 
-#: internal/ui/window_preferences.go:41
+#: internal/ui/window_preferences.go:40
 msgid "Use the symbolic system tray icon instead of the full-color application icon"
 msgstr ""
 
@@ -922,21 +922,17 @@ msgstr ""
 msgid "View All"
 msgstr ""
 
-#: internal/ui/components/sidebar/player/component_volume_slider.go:57
+#: internal/ui/components/sidebar/player/component_volume_slider.go:69
 msgid "Volume"
 msgstr ""
 
-#: internal/ui/window_preferences.go:203
-#: internal/ui/window_preferences.go:229
+#: internal/ui/window_preferences.go:202
+#: internal/ui/window_preferences.go:219
 msgid "You are currently not logged in to Last.fm"
 msgstr ""
 
-#: internal/ui/window_preferences.go:217
+#: internal/ui/window_preferences.go:213
 msgid "You are logged in to Last.fm"
-msgstr ""
-
-#: internal/ui/window_preferences.go:220
-msgid "You are logged in to Last.fm as %s"
 msgstr ""
 
 #: internal/ui/components/linking/linking.go:29
