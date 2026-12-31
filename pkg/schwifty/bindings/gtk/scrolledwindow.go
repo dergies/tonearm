@@ -1,11 +1,10 @@
 package gtk
 
 import (
-	"sync"
-
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/callback"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
+	"codeberg.org/dergs/tonearm/pkg/schwifty/tracking"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/utils/weak"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
@@ -52,6 +51,7 @@ func (f ScrolledWindow) ConnectEdgeReached(cb func(gtk.ScrolledWindow, gtk.Posit
 	}
 }
 
+// ConnectReachEdgeSoon runs cb on the GTK thread. Start any blocking work asynchronously.
 func (f ScrolledWindow) ConnectReachEdgeSoon(edge gtk.PositionType, cb func() bool) ScrolledWindow {
 	return func() *gtk.ScrolledWindow {
 		scrolledWindow := f()
@@ -65,88 +65,25 @@ func (f ScrolledWindow) ConnectReachEdgeSoon(edge gtk.PositionType, cb func() bo
 			panic("Invalid edge type")
 		}
 
-		mutex := sync.Mutex{}
-		var (
-			valueChangedSubscription = -1
-			changedSubscription      = -1
-		)
-
-		unsub := func(adj *gtk.Adjustment) {
-			if valueChangedSubscription >= 0 {
-				callback.DeleteCallback(adj.Object, "value-changed", valueChangedSubscription)
-				valueChangedSubscription = -1
+		tracking.WatchDestruction("Adjustment", adj)
+		var valueID, changedID int
+		check := func(adj gtk.Adjustment) {
+			if adj.GetPageSize() <= 0 {
+				return
 			}
-			if changedSubscription >= 0 {
-				callback.DeleteCallback(adj.Object, "changed", changedSubscription)
-				changedSubscription = -1
-			}
-		}
-
-		shouldTrigger := func(adj *gtk.Adjustment) bool {
+			nearEdge := adj.GetValue()+adj.GetPageSize() >= 0.8*adj.GetUpper()
 			if edge == gtk.PosTopValue || edge == gtk.PosLeftValue {
-				return adj.GetValue() <= 0.2*adj.GetUpper()
-			} else {
-				return adj.GetValue()+adj.GetPageSize() >= 0.8*adj.GetUpper()
+				nearEdge = adj.GetValue() <= 0.2*adj.GetUpper()
+			}
+			if nearEdge && cb() == signals.Unsubscribe {
+				callback.DeleteCallback(adj.Object, "value-changed", valueID)
+				callback.DeleteCallback(adj.Object, "changed", changedID)
 			}
 		}
-
 		adj.ConnectValueChanged(&callback.AdjustmentValueChangedCallback)
-		valueChangedSubscription = callback.HandleCallback(adj.Object, "value-changed", func(adj gtk.Adjustment) {
-			if !mutex.TryLock() {
-				return
-			}
-			defer mutex.Unlock()
-
-			if shouldTrigger(&adj) {
-				go func() {
-					mutex.Lock()
-					defer mutex.Unlock()
-
-					adj.Ref()
-					defer adj.Unref()
-
-					if cb() == signals.Unsubscribe {
-						unsub(&adj)
-					}
-				}()
-			}
-		})
-
+		valueID = callback.HandleCallback(adj.Object, "value-changed", check)
 		adj.ConnectChanged(&callback.AdjustmentChangedCallback)
-		changedSubscription = callback.HandleCallback(adj.Object, "changed", func(adj gtk.Adjustment) {
-			if !mutex.TryLock() {
-				return
-			}
-			defer mutex.Unlock()
-
-			if adj.GetUpper() <= adj.GetPageSize() {
-				go func() {
-					mutex.Lock()
-					adj.Ref()
-					defer mutex.Unlock()
-					defer adj.Unref()
-
-					if cb() == signals.Unsubscribe {
-						unsub(&adj)
-					}
-				}()
-				return
-			}
-
-			if shouldTrigger(&adj) {
-				go func() {
-					mutex.Lock()
-					adj.Ref()
-					defer mutex.Unlock()
-					defer adj.Unref()
-
-					if cb() == signals.Unsubscribe {
-						unsub(&adj)
-					}
-				}()
-			}
-		})
-
+		changedID = callback.HandleCallback(adj.Object, "changed", check)
 		adj.Unref()
 
 		return scrolledWindow
