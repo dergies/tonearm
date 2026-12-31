@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:25+0100\n"
+"POT-Creation-Date: 2026-12-31 03:49+0100\n"
 "PO-Revision-Date: 2026-08-09 21:25+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/tonearm/"
@@ -182,6 +182,9 @@ msgstr "Atrás"
 msgid "Background Activity"
 msgstr "Actividad en segundo plano"
 
+msgid "Background Playback"
+msgstr ""
+
 msgid "Base URLs"
 msgstr "URL base"
 
@@ -257,6 +260,11 @@ msgstr "Desactivar repetición"
 msgid "Disable Shuffle"
 msgstr "Desactivar modo aleatorio"
 
+msgid ""
+"Don't have a TIDAL account? You can still try the app and enjoy song "
+"previews of up to 30 seconds to see if it's for you."
+msgstr ""
+
 msgid "Don't show again"
 msgstr "No mostrar de nuevo"
 
@@ -292,6 +300,9 @@ msgstr "Novedades"
 
 msgid "For example, Fox Stevenson"
 msgstr "Por ejemplo, Fox Stevenson"
+
+msgid "Gapless playback"
+msgstr ""
 
 msgid "General"
 msgstr "General"
@@ -355,6 +366,9 @@ msgstr "Baja (96 kbps)"
 
 msgid "Lyrics"
 msgstr "Letra"
+
+msgid "MPRIS integration"
+msgstr ""
 
 msgid "Main Menu"
 msgstr "Menú principal"
@@ -563,6 +577,9 @@ msgstr "Escanee este código QR para iniciar sesión en su cuenta de TIDAL"
 msgid "Scrobbling"
 msgstr "Registro de reproducciones (Scrobbling)"
 
+msgid "Scrobbling to ListenBrainz and Last.fm"
+msgstr ""
+
 msgid "Scroll to the Left"
 msgstr "Desplazar a la izquierda"
 
@@ -627,6 +644,9 @@ msgstr ""
 "Comience a escribir en la barra de búsqueda para buscar canciones, artistas, "
 "álbumes o listas de reproducción"
 
+msgid "Stream your favorite music"
+msgstr ""
+
 msgid "Sync with Track"
 msgstr "Sincronizar con la pista"
 
@@ -669,6 +689,17 @@ msgstr "Hoy"
 msgid "Toggle Sidebar"
 msgstr "Mostrar/ocultar panel lateral"
 
+msgid "Tonearm displaying the public, unauthenticated home page"
+msgstr ""
+
+msgid "Tonearm showing the explore page"
+msgstr ""
+
+msgid ""
+"Tonearm showing the search page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Track"
 msgstr "Pista"
 
@@ -702,6 +733,13 @@ msgstr "Ver todo"
 
 msgid "Volume"
 msgstr "Volumen"
+
+msgid ""
+"With Tonearm you are able to play tracks at their highest quality, explore "
+"new tracks using discovery mixes or the explore tab or just enjoy the songs "
+"you already know you love from your collection. Just like you would expect "
+"from the real app. Tonearm also has some additional features such as"
+msgstr ""
 
 msgid "You are currently not logged in to Last.fm"
 msgstr "Actualmente no ha iniciado sesión en Last.fm"
