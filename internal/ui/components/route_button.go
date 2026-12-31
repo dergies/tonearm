@@ -6,6 +6,7 @@ import (
 	"codeberg.org/dergs/tonearm/internal/router"
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
+	gtkbindings "codeberg.org/dergs/tonearm/pkg/schwifty/bindings/gtk"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/utils/weak"
@@ -37,6 +38,11 @@ func (r *RouteButton) Title(title string) *RouteButton {
 
 func (r *RouteButton) Icon(iconName string) *RouteButton {
 	r.iconState.SetValue(iconName)
+	return r
+}
+
+func (r *RouteButton) ConnectRealize(fn func(gtk.Widget)) *RouteButton {
+	r.BaseWidgetable = r.BaseWidgetable.(gtkbindings.Button).ConnectRealize(fn)
 	return r
 }
 

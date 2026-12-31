@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"context"
+
 	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/router"
 	"codeberg.org/dergs/tonearm/internal/secrets"
@@ -11,9 +13,11 @@ import (
 	"codeberg.org/dergs/tonearm/internal/ui/components/sidebar/queue"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
+	"codeberg.org/dergs/tonearm/pkg/tidalapi"
 	"codeberg.org/puregotk/puregotk/v4/adw"
 	"codeberg.org/puregotk/puregotk/v4/gio"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
+	"github.com/infinytum/injector"
 )
 
 func (w *Window) buildSidebarHeader() *gtk.Widget {
@@ -45,6 +49,38 @@ func (w *Window) buildSidebarHeader() *gtk.Widget {
 		return signals.Continue
 	})
 
+	feedButton := components.NewRouteButton("feed", false)
+	feedButton.Icon("bell-outline-symbolic")
+	feedButton.TooltipText(gettext.Get("Feed"))
+	feedButton.ConnectRealize(func(gtk.Widget) {
+		go func() {
+			userId := secrets.UserID()
+			tidal := injector.MustInject[*tidalapi.TidalAPI]()
+			activities, err := tidal.V2.Feed.Activities(context.Background(), userId)
+			if err != nil {
+				logger.Error(err.Error())
+				return
+			}
+
+			if len(activities) > 0 && !activities[0].Seen {
+				schwifty.OnMainThreadOncePure(func() {
+					feedButton.Icon("bell-outline-dot-symbolic")
+				})
+				return
+			}
+		}()
+	})
+
+	router.Navigation.On(func(ne *router.NavigationEvent) bool {
+		if ne.Completed && ne.Path == "feed" {
+			schwifty.OnMainThreadOncePure(func() {
+				feedButton.Icon("bell-outline-symbolic")
+			})
+		}
+
+		return signals.Continue
+	})
+
 	return HeaderBar().
 		TitleWidget(Widget(&windowTitle.Widget)).
 		ShowBackButton(false).
@@ -65,7 +101,7 @@ func (w *Window) buildSidebarHeader() *gtk.Widget {
 				w.AddAction(menuAction)
 				w.GetApplication().SetAccelsForAction("win.main-menu", []string{"F10"})
 			}),
-			components.NewRouteButton("feed", false).Icon("bell-outline-symbolic").TooltipText(gettext.Get("Feed")),
+			feedButton,
 		).
 		ToGTK()
 }

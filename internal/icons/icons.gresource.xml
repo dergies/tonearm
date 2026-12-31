@@ -6,6 +6,7 @@
   <gresource prefix="/dev/dergs/Tonearm/icons/scalable/actions/">
   <file alias="arrow-circular-top-right-symbolic.svg">scalable/actions/arrow-circular-top-right-symbolic.svg</file>
   <file alias="bell-outline-symbolic.svg">scalable/actions/bell-outline-symbolic.svg</file>
+  <file alias="bell-outline-dot-symbolic.svg">scalable/actions/bell-outline-dot-symbolic.svg</file>
   <file alias="cd-symbolic.svg">scalable/actions/cd-symbolic.svg</file>
   <file alias="chat-bubble-text-symbolic.svg">scalable/actions/chat-bubble-text-symbolic.svg</file>
   <file alias="compass2-symbolic.svg">scalable/actions/compass2-symbolic.svg</file>
