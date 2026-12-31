@@ -315,9 +315,16 @@ func (f SpinRow) CSSWithCallback(cb func(elementName string) string) SpinRow {
 		provider := gtk.NewCssProvider()
 		return f.ConnectConstruct(func(t *adw.SpinRow) {
 			provider.LoadFromString(cb(t.GetCssName()))
-			t.GetStyleContext().AddProvider(provider, uint32(gtk.STYLE_PROVIDER_PRIORITY_APPLICATION))
+
+			styleContext := t.GetStyleContext()
+			defer styleContext.Unref()
+
+			styleContext.AddProvider(provider, uint32(gtk.STYLE_PROVIDER_PRIORITY_APPLICATION))
 		}).ConnectDestroy(func(w gtk.Widget) {
-			w.GetStyleContext().RemoveProvider(provider)
+			styleContext := w.GetStyleContext()
+			defer styleContext.Unref()
+
+			styleContext.RemoveProvider(provider)
 			provider.Unref()
 			provider = nil
 		})()
