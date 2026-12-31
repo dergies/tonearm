@@ -8,7 +8,7 @@
     "args": [
       "run",
       "-ldflags=\"-X codeberg.org/dergs/tonearm/internal/ui.Commit=$(git describe --tags --long --abbrev=7 2>/dev/null || git rev-parse HEAD 2>/dev/null)\"",
-      "cmd/tonearm/main.go",
+      "./cmd/tonearm",
     ],
     "env": {
       "TONEARM_DEBUG": "1",

@@ -33,6 +33,19 @@ func (p *PlaybackSettings) BindAllowAutoplay(target *gobject.Object, property st
 	p.settings.Bind("allow-autoplay", target, property, gio.GSettingsBindNoSensitivityValue)
 }
 
+func (p *PlaybackSettings) BindPreventSuspend(target *gobject.Object, property string) {
+	p.settings.Bind("prevent-suspend", target, property, gio.GSettingsBindNoSensitivityValue)
+}
+
+func (p *PlaybackSettings) ConnectPreventSuspendChanged(cb func(bool)) {
+	callback.HandleCallback(p.settings.Object, "changed", func(_ gio.Settings, key string) {
+		if key == "prevent-suspend" {
+			cb(p.settings.GetBoolean("prevent-suspend"))
+		}
+	})
+	cb(p.settings.GetBoolean("prevent-suspend"))
+}
+
 func (p *PlaybackSettings) BindNormalizeVolume(target *gobject.Object, property string) {
 	p.settings.Bind("normalize-volume", target, property, gio.GSettingsBindNoSensitivityValue)
 }

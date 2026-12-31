@@ -116,6 +116,12 @@ func buildPreferencesPlayback(*adw.PreferencesDialog) adwbindings.PreferencesPag
 					settings.Playback().BindAllowAutoplay(&sr.Object, "active")
 				}),
 			SwitchRow().
+				Title(gettext.Get("Prevent Suspend During Playback")).
+				Subtitle(gettext.Get("Keep the computer awake while music is playing")).
+				ConnectConstruct(func(sr *adw.SwitchRow) {
+					settings.Playback().BindPreventSuspend(&sr.Object, "active")
+				}),
+			SwitchRow().
 				Title(gettext.Get("Normalize Volume")).
 				Subtitle(gettext.Get("Set the same volume for all tracks")).
 				ConnectConstruct(func(sr *adw.SwitchRow) {

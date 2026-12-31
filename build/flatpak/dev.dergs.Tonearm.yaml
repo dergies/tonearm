@@ -25,7 +25,7 @@ modules:
   - name: tonearm
     buildsystem: simple
     build-commands:
-      - $GOROOT/bin/go build -ldflags="-X codeberg.org/dergs/tonearm/internal/ui.Commit=$(git describe --tags --long --abbrev=7 2>/dev/null || git rev-parse HEAD 2>/dev/null) -w -s" -gcflags=all=-l -trimpath -o tonearm cmd/tonearm/main.go
+      - $GOROOT/bin/go build -ldflags="-X codeberg.org/dergs/tonearm/internal/ui.Commit=$(git describe --tags --long --abbrev=7 2>/dev/null || git rev-parse HEAD 2>/dev/null) -w -s" -gcflags=all=-l -trimpath -o tonearm ./cmd/tonearm
       - install -Dm00755 tonearm $FLATPAK_DEST/bin/tonearm
       - install -Dm00644 internal/icons/hicolor/scalable/apps/$FLATPAK_ID.svg $FLATPAK_DEST/share/icons/hicolor/scalable/apps/$FLATPAK_ID.svg
       - install -Dm00644 internal/icons/hicolor/symbolic/apps/$FLATPAK_ID-symbolic.svg $FLATPAK_DEST/share/icons/hicolor/symbolic/apps/$FLATPAK_ID-symbolic.svg

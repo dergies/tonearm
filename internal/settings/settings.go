@@ -5,7 +5,6 @@ import (
 
 	"codeberg.org/dergs/tonearm/pkg/schwifty/callback"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/tracking"
-	"codeberg.org/dergs/tonearm/pkg/utils/cutil"
 	"codeberg.org/puregotk/puregotk/v4/gio"
 )
 
@@ -13,7 +12,7 @@ import (
 
 var (
 	GioSettingsChangedCallback = func(settings gio.Settings, setting string) {
-		callback.CallbackHandler[any](settings.Object, "changed", settings, cutil.ParseNullTerminatedString(setting))
+		callback.CallbackHandler[any](settings.Object, "changed", settings, setting)
 	}
 )
 

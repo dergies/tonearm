@@ -47,6 +47,11 @@
     		<description
             >Whether the application should keep feeding the user with mixes when reaching the end of a track list</description>
     	</key>
+        <key name="prevent-suspend" type="b">
+            <default>false</default>
+            <summary>Prevent suspend during playback</summary>
+            <description>Ask the system to stay awake while music is playing.</description>
+        </key>
         <key name="normalize-volume" type="b">
       		<default>true</default>
   		    <summary>Normalize volume</summary>

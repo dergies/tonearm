@@ -38,6 +38,9 @@ var app *adw.Application
 func main() {
 	app = adw.NewApplication("dev.dergs.Tonearm", gio.GApplicationHandlesCommandLineValue)
 	defer app.Unref()
+	app.ConnectStartup(new(func(gio.Application) {
+		installSuspendInhibitor(&app.Application)
+	}))
 	app.ConnectActivate(new(onActivate))
 	app.ConnectCommandLine(new(onCommandLine))
 	injector.Singleton(func() *adw.Application {
