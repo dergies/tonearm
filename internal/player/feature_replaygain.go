@@ -154,7 +154,7 @@ func initReplayGain() {
 			err = playbin.Set("audio-filter", emptyBin)
 		}
 		if err != nil {
-			logger.Error("Failed to set audio filter", err)
+			logger.Error("Failed to set audio filter", "error", err)
 		}
 		return signals.Continue
 	})

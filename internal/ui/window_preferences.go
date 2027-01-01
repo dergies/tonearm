@@ -58,6 +58,14 @@ func buildPreferencesGeneral(dialog *adw.PreferencesDialog) adwbindings.Preferen
 			Title(gettext.Get("Background Activity")).
 			Description(gettext.Get("Configure the behaviour of Tonearm when running in the background")),
 		PreferencesGroup(
+			SwitchRow().
+				Title(gettext.Get("Discord Rich Presence")).
+				Subtitle(gettext.Get("Show your current track and playback status on your Discord profile")).
+				ConnectConstruct(func(sr *adw.SwitchRow) {
+					settings.General().BindDiscordRPC(&sr.Object, "active")
+				}),
+		).Title(gettext.Get("Integrations")),
+		PreferencesGroup(
 			EntryRow().
 				Title(gettext.Get("Default Page")).
 				ConnectConstruct(func(sr *adw.EntryRow) {

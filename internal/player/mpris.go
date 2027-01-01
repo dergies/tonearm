@@ -62,7 +62,7 @@ var mprisServer = sync.OnceValue(func() *mpris.Server {
 })
 
 func init() {
-	PlaybackStateChanged.Signal.On(func(state PlaybackState) bool {
+	PlaybackStateChanged.On(func(state PlaybackState) bool {
 		mprisServer().SetPosition(state.Position, false)
 		if state.Loading {
 			mprisServer().SetPlaybackStatus(mpris.PlaybackStatusPaused)

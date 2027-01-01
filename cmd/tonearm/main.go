@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log/slog"
 	"os"
 	"strings"
@@ -40,6 +41,9 @@ func main() {
 	defer app.Unref()
 	app.ConnectStartup(new(func(gio.Application) {
 		installSuspendInhibitor(&app.Application)
+		ctx, cancel := context.WithCancel(context.Background())
+		app.ConnectShutdown(new(func(gio.Application) { cancel() }))
+		player.StartDiscord(ctx)
 	}))
 	app.ConnectActivate(new(onActivate))
 	app.ConnectCommandLine(new(onCommandLine))

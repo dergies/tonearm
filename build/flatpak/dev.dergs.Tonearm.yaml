@@ -14,6 +14,8 @@ finish-args:
   - --socket=pulseaudio
   - --device=dri # OpenGL rendering support.
   - --talk-name=org.kde.StatusNotifierWatcher # System tray support (StatusNotifierItem).
+  - --filesystem=xdg-run/app/com.discordapp.Discord:create # Discord: Flatpak / RPC Bridge
+  - --filesystem=xdg-run/discord-ipc-0 # Discord: Native
 
 build-options:
   env:

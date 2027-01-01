@@ -2,6 +2,11 @@
 <schemalist gettext-domain="tonearm">
     <!-- General Settings -->
 	<schema id="dev.dergs.Tonearm" path="/dev/dergs/Tonearm/">
+		<key name="enable-discord-rpc" type="b">
+			<default>true</default>
+			<summary>Discord Rich Presence</summary>
+			<description>Share the current track and playback status with Discord</description>
+		</key>
 	    <key name="allow-running-in-background" type="b">
     		<default>true</default>
     		<summary>Run in Background</summary>

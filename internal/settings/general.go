@@ -9,6 +9,22 @@ type GeneralSettings struct {
 	settings *gio.Settings
 }
 
+const discordRPCKey = "enable-discord-rpc"
+
+func (g *GeneralSettings) BindDiscordRPC(target *gobject.Object, property string) {
+	g.settings.Bind(discordRPCKey, target, property, gio.GSettingsBindNoSensitivityValue)
+}
+
+// ConnectDiscordRPCChanged reports the initial preference and subsequent changes.
+func (g *GeneralSettings) ConnectDiscordRPCChanged(cb func(bool)) {
+	g.settings.ConnectChanged(new(func(_ gio.Settings, key string) {
+		if key == discordRPCKey {
+			cb(g.settings.GetBoolean(key))
+		}
+	}))
+	cb(g.settings.GetBoolean(discordRPCKey))
+}
+
 func (g *GeneralSettings) BindRunInBackground(target *gobject.Object, property string) {
 	g.settings.Bind("allow-running-in-background", target, property, gio.GSettingsBindNoSensitivityValue)
 }
