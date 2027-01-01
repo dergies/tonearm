@@ -29,12 +29,20 @@ func MiniPlayer() adwbindings.Bin {
 		playPauseIcon = state.NewStateful("play-symbolic")
 	)
 
-	player.PlaybackStateChanged.On(func(ps player.PlaybackState) bool {
+	playbackStateSub := player.PlaybackStateChanged.On(func(ps player.PlaybackState) bool {
 		miniPlayerCanControl.SetValue(!ps.Loading)
+		schwifty.OnMainThreadOncePure(func() {
+			switch ps.Status {
+			case player.PlaybackStatusPaused, player.PlaybackStatusStopped:
+				playPauseIcon.SetValue("play-symbolic")
+			case player.PlaybackStatusPlaying:
+				playPauseIcon.SetValue("pause-symbolic")
+			}
+		})
 		return signals.Continue
 	})
 
-	player.TrackChanged.On(func(trackInfo *player.TrackChangedEvent) bool {
+	trackChangedSub := player.TrackChanged.On(func(trackInfo *player.TrackChangedEvent) bool {
 		if trackInfo != nil {
 			cover := trackInfo.Cover(80)
 			if !cover.HasStatic() {
@@ -54,18 +62,6 @@ func MiniPlayer() adwbindings.Bin {
 			})
 		}
 
-		return signals.Continue
-	})
-
-	player.PlaybackStateChanged.On(func(state player.PlaybackState) bool {
-		schwifty.OnMainThreadOncePure(func() {
-			switch state.Status {
-			case player.PlaybackStatusPaused, player.PlaybackStatusStopped:
-				playPauseIcon.SetValue("play-symbolic")
-			case player.PlaybackStatusPlaying:
-				playPauseIcon.SetValue("pause-symbolic")
-			}
-		})
 		return signals.Continue
 	})
 
@@ -137,5 +133,8 @@ func MiniPlayer() adwbindings.Bin {
 			Margin(2).
 			Background("alpha(var(--view-fg-color), 0.1)").
 			CornerRadius(12),
-	).Margin(12)
+	).Margin(12).ConnectDestroy(func(w gtk.Widget) {
+		player.PlaybackStateChanged.Unsubscribe(playbackStateSub)
+		player.TrackChanged.Unsubscribe(trackChangedSub)
+	})
 }

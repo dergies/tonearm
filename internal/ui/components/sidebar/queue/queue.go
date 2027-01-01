@@ -121,7 +121,7 @@ var queueList = sync.OnceValue(func() *gtk.ScrolledWindow {
 func NewQueue() schwifty.Box {
 	trackLoaded := state.NewStateful(false)
 
-	player.TrackChanged.On(func(t *player.TrackChangedEvent) bool {
+	subscription := player.TrackChanged.On(func(t *player.TrackChangedEvent) bool {
 		trackLoaded.SetValue(t != nil)
 		return signals.Continue
 	})
@@ -129,5 +129,7 @@ func NewQueue() schwifty.Box {
 	return VStack(
 		sidebar.MiniPlayer().BindVisible(trackLoaded),
 		Bin().BindChild(queueDisplay),
-	)
+	).ConnectDestroy(func(w gtk.Widget) {
+		player.TrackChanged.Unsubscribe(subscription)
+	})
 }
