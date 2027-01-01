@@ -57,7 +57,7 @@ func (s *AuthStrategy) GetToken(clientID, clientSecret string) (string, error) {
 	}
 
 	s.cachedToken = tokenResponse.AccessToken
-	s.tokenExpiry = time.Now().Add(time.Duration(tokenResponse.ExpiresIn) * time.Second)
+	s.tokenExpiry = time.Now().Add(time.Duration(tokenResponse.ExpiresIn) * time.Second).Round(0)
 
 	return tokenResponse.AccessToken, nil
 }

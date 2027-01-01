@@ -56,7 +56,7 @@ func (s *OpenAPIClientAuthStrategy) GetToken(clientID, clientSecret string) (str
 	}
 
 	s.cachedToken = tokenResponse.AccessToken
-	s.tokenExpiry = time.Now().Add(time.Duration(tokenResponse.ExpiresIn) * time.Second)
+	s.tokenExpiry = time.Now().Add(time.Duration(tokenResponse.ExpiresIn) * time.Second).Round(0)
 
 	return tokenResponse.AccessToken, nil
 }
