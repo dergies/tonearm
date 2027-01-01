@@ -8,6 +8,7 @@ import (
 	"codeberg.org/dergs/tonearm/internal/resources"
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/internal/ui/components"
+	"codeberg.org/dergs/tonearm/internal/ui/helpers"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
@@ -25,9 +26,9 @@ func init() {
 			cancel = nil
 		}
 		if trackInfo != nil {
-			cancel = components.RenderCover(trackInfo.Cover(math.MaxInt), coverState)
+			cancel = helpers.RenderCover(trackInfo.Cover(math.MaxInt), coverState, false)
 		} else {
-			cancel = components.RenderCover(tonearm.NewURLCover("", ""), coverState)
+			cancel = helpers.RenderCover(tonearm.NewURLCover("", ""), coverState, false)
 		}
 		return signals.Continue
 	})

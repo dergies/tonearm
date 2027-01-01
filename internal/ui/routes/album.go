@@ -50,7 +50,7 @@ func Album(albumId string) *router.Response {
 			}()
 		})
 		return tl.HMargin(30).VAlign(gtk.AlignStartValue)
-	}, tracklist.PositionColumn, tracklist.TitleColumn, tracklist.ArtistsColumn, tracklist.DurationColumn, tracklist.ControlsColumn)
+	}, tracklist.PositionColumn, tracklist.GroupColumn(tracklist.TitleColumn, tracklist.ArtistsColumn), tracklist.DurationColumn, tracklist.ControlsColumn)
 
 	if err != nil {
 		return router.FromError(album.Title(), err)

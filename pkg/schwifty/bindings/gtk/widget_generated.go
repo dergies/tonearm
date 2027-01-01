@@ -11,14 +11,6 @@ import (
 
 type Widget func() *WrappedWidget
 
-func (f Widget) AddController(controller *gtk.EventController) Widget {
-	return func() *WrappedWidget {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Widget) ConnectConstruct(cb func(*WrappedWidget)) Widget {
 	return func() *WrappedWidget {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Widget) ConnectUnrealize(cb func(gtk.Widget)) Widget {
 	return func() *WrappedWidget {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Widget) AddController(controller *gtk.EventController) Widget {
+	return func() *WrappedWidget {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

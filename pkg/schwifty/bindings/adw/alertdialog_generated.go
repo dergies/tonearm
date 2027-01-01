@@ -12,14 +12,6 @@ import (
 
 type AlertDialog func() *adw.AlertDialog
 
-func (f AlertDialog) AddController(controller *gtk.EventController) AlertDialog {
-	return func() *adw.AlertDialog {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f AlertDialog) ConnectConstruct(cb func(*adw.AlertDialog)) AlertDialog {
 	return func() *adw.AlertDialog {
 		widget := f()
@@ -80,6 +72,16 @@ func (f AlertDialog) ConnectUnrealize(cb func(gtk.Widget)) AlertDialog {
 	return func() *adw.AlertDialog {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f AlertDialog) AddController(controller *gtk.EventController) AlertDialog {
+	return func() *adw.AlertDialog {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

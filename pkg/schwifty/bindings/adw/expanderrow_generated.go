@@ -12,14 +12,6 @@ import (
 
 type ExpanderRow func() *adw.ExpanderRow
 
-func (f ExpanderRow) AddController(controller *gtk.EventController) ExpanderRow {
-	return func() *adw.ExpanderRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ExpanderRow) ConnectConstruct(cb func(*adw.ExpanderRow)) ExpanderRow {
 	return func() *adw.ExpanderRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ExpanderRow) ConnectUnrealize(cb func(gtk.Widget)) ExpanderRow {
 	return func() *adw.ExpanderRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ExpanderRow) AddController(controller *gtk.EventController) ExpanderRow {
+	return func() *adw.ExpanderRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

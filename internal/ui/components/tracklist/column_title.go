@@ -7,8 +7,39 @@ import (
 	"codeberg.org/puregotk/puregotk/v4/pango"
 )
 
-func TitleColumn(track tonearm.Track, grid *gtk.Grid, position int, column int32) int {
-	widget := Label(tonearm.FormatTitle(track)).FontWeight(500).Ellipsis(pango.EllipsizeEndValue).HAlign(gtk.AlignStartValue).HExpand(true).Margin(10)
-	grid.Attach(widget.ToGTK(), column, 0, 1, 1)
-	return 1
+type titleColumn struct {
+	container *gtk.Box
+	title     *gtk.Label
+}
+
+func (c *titleColumn) Setup(listItem *gtk.ListItem) {
+	c.title = Label("").
+		FontWeight(500).
+		Ellipsis(pango.EllipsizeEndValue).
+		HAlign(gtk.AlignStartValue)()
+	c.container = VStack(c.title).
+		Spacing(3).
+		VAlign(gtk.AlignCenterValue).
+		HAlign(gtk.AlignStartValue).
+		HExpand(true).
+		Margin(10)()
+}
+
+func (c *titleColumn) Bind(position int, track tonearm.Track) {
+	c.title.SetText(tonearm.FormatTitle(track))
+}
+
+func (c *titleColumn) Unbind() {
+	c.title.SetText("")
+}
+
+func (c *titleColumn) Teardown() {
+}
+
+func (c *titleColumn) Widget() *gtk.Widget {
+	return &c.container.Widget
+}
+
+func TitleColumn() Column {
+	return &titleColumn{}
 }

@@ -20,8 +20,7 @@ func TopHits(searchResults *modelopenapi.SearchResult) schwifty.Box {
 	}
 
 	trackList := tracklist.NewTrackList(
-		tracklist.CoverColumn, tracklist.TitleAlbumColumn,
-		tracklist.ArtistsColumn,
+		tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn),
 		tracklist.DurationColumn, tracklist.ControlsColumn,
 	)
 	for _, track := range searchResults.Included.Tracks(searchResults.Data[0].Relationships.TopHits.Data...) {

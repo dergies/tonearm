@@ -11,14 +11,6 @@ import (
 
 type ProgressBar func() *gtk.ProgressBar
 
-func (f ProgressBar) AddController(controller *gtk.EventController) ProgressBar {
-	return func() *gtk.ProgressBar {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ProgressBar) ConnectConstruct(cb func(*gtk.ProgressBar)) ProgressBar {
 	return func() *gtk.ProgressBar {
 		widget := f()
@@ -79,6 +71,16 @@ func (f ProgressBar) ConnectUnrealize(cb func(gtk.Widget)) ProgressBar {
 	return func() *gtk.ProgressBar {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ProgressBar) AddController(controller *gtk.EventController) ProgressBar {
+	return func() *gtk.ProgressBar {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

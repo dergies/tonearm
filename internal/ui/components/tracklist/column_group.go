@@ -1,40 +1,54 @@
 package tracklist
 
 import (
+	"codeberg.org/dergs/tonearm/internal/g"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
 	"codeberg.org/dergs/tonearm/pkg/tonearm"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
-func groupedColumn(columns []any, width int32, grid *gtk.Grid, row int32, column int32) int32 {
-	grid.Attach(
-		HStack(columns...).
-			ToGTK(),
-		column,
-		row,
-		width,
-		1,
-	)
-	return width
+type groupColumn struct {
+	container *gtk.Box
+	children  []Column
 }
 
-func GroupedColumn(width int32, align gtk.Align, columns ...ColumnFunc) ColumnFunc {
-	return func(track tonearm.Track, grid *gtk.Grid, position int, column int32) int {
-		subGrid := gtk.NewGrid()
-		subGrid.SetValign(gtk.AlignCenterValue)
-		subGrid.SetHalign(align)
-		subWidth := 0
-		for i, c := range columns {
-			subWidth += c(track, subGrid, position, column+int32(i))
+func (c *groupColumn) Setup(listItem *gtk.ListItem) {
+	g.Map(c.children, func(child Column) any { child.Setup(listItem); return nil })
+	c.container = HStack(g.Map(c.children, func(child Column) any { return child.Widget() })...).
+		VAlign(gtk.AlignCenterValue).
+		HAlign(gtk.AlignFillValue).
+		HExpand(true)()
+	c.container.SetHomogeneous(true)
+}
+
+func (c *groupColumn) Bind(position int, track tonearm.Track) {
+	g.Map(c.children, func(child Column) any { child.Bind(position, track); return nil })
+}
+
+func (c *groupColumn) Unbind() {
+	g.Map(c.children, func(child Column) any { child.Unbind(); return nil })
+}
+
+func (c *groupColumn) Teardown() {
+	g.Map(c.children, func(child Column) any {
+		c.container.Remove(child.Widget())
+		child.Teardown()
+		return nil
+	})
+}
+
+func (c *groupColumn) Widget() *gtk.Widget {
+	return &c.container.Widget
+}
+
+func GroupColumn(columnFuncs ...ColumnFunc) ColumnFunc {
+	return func() Column {
+		var children []Column
+		for _, fun := range columnFuncs {
+			children = append(children, fun())
 		}
-		defer subGrid.Unref()
-		grid.Attach(
-			&subGrid.Widget,
-			column,
-			0,
-			width,
-			1,
-		)
-		return int(width)
+		return &groupColumn{
+			children: children,
+		}
 	}
 }

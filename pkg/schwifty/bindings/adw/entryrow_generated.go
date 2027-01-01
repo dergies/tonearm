@@ -12,14 +12,6 @@ import (
 
 type EntryRow func() *adw.EntryRow
 
-func (f EntryRow) AddController(controller *gtk.EventController) EntryRow {
-	return func() *adw.EntryRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f EntryRow) ConnectConstruct(cb func(*adw.EntryRow)) EntryRow {
 	return func() *adw.EntryRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f EntryRow) ConnectUnrealize(cb func(gtk.Widget)) EntryRow {
 	return func() *adw.EntryRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f EntryRow) AddController(controller *gtk.EventController) EntryRow {
+	return func() *adw.EntryRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

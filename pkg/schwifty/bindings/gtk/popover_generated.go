@@ -11,14 +11,6 @@ import (
 
 type Popover func() *gtk.Popover
 
-func (f Popover) AddController(controller *gtk.EventController) Popover {
-	return func() *gtk.Popover {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Popover) ConnectConstruct(cb func(*gtk.Popover)) Popover {
 	return func() *gtk.Popover {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Popover) ConnectUnrealize(cb func(gtk.Widget)) Popover {
 	return func() *gtk.Popover {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Popover) AddController(controller *gtk.EventController) Popover {
+	return func() *gtk.Popover {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

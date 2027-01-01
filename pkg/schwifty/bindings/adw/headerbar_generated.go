@@ -12,14 +12,6 @@ import (
 
 type HeaderBar func() *adw.HeaderBar
 
-func (f HeaderBar) AddController(controller *gtk.EventController) HeaderBar {
-	return func() *adw.HeaderBar {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f HeaderBar) ConnectConstruct(cb func(*adw.HeaderBar)) HeaderBar {
 	return func() *adw.HeaderBar {
 		widget := f()
@@ -80,6 +72,16 @@ func (f HeaderBar) ConnectUnrealize(cb func(gtk.Widget)) HeaderBar {
 	return func() *adw.HeaderBar {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f HeaderBar) AddController(controller *gtk.EventController) HeaderBar {
+	return func() *adw.HeaderBar {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

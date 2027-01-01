@@ -12,14 +12,6 @@ import (
 
 type WrapBox func() *adw.WrapBox
 
-func (f WrapBox) AddController(controller *gtk.EventController) WrapBox {
-	return func() *adw.WrapBox {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f WrapBox) ConnectConstruct(cb func(*adw.WrapBox)) WrapBox {
 	return func() *adw.WrapBox {
 		widget := f()
@@ -80,6 +72,16 @@ func (f WrapBox) ConnectUnrealize(cb func(gtk.Widget)) WrapBox {
 	return func() *adw.WrapBox {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f WrapBox) AddController(controller *gtk.EventController) WrapBox {
+	return func() *adw.WrapBox {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

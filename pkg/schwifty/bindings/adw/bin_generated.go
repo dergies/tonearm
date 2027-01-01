@@ -12,14 +12,6 @@ import (
 
 type Bin func() *adw.Bin
 
-func (f Bin) AddController(controller *gtk.EventController) Bin {
-	return func() *adw.Bin {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Bin) ConnectConstruct(cb func(*adw.Bin)) Bin {
 	return func() *adw.Bin {
 		widget := f()
@@ -80,6 +72,16 @@ func (f Bin) ConnectUnrealize(cb func(gtk.Widget)) Bin {
 	return func() *adw.Bin {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Bin) AddController(controller *gtk.EventController) Bin {
+	return func() *adw.Bin {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

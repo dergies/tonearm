@@ -55,7 +55,7 @@ func Playlist(playlistID string) *router.Response {
 			}()
 		})
 		return tl.HMargin(30).VAlign(gtk.AlignStartValue)
-	}, tracklist.CoverColumn, tracklist.TitleAlbumColumn, tracklist.ArtistsColumn, tracklist.DurationColumn, tracklist.ControlsColumn)
+	}, tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn), tracklist.DurationColumn, tracklist.ControlsColumn)
 
 	return &router.Response{
 		PageTitle: playlist.Title(),

@@ -7,7 +7,31 @@ import (
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
-func DurationColumn(track tonearm.Track, grid *gtk.Grid, position int, column int32) int {
-	grid.Attach(Label(tidalapi.FormatDuration(track.Duration())).Margin(10).ToGTK(), column, 0, 1, 1)
-	return 1
+type durationColumn struct {
+	duration *gtk.Label
+}
+
+func (c *durationColumn) Setup(listItem *gtk.ListItem) {
+	c.duration = Label("").Margin(10)()
+	c.duration.SetWidthChars(8)
+	c.duration.SetXalign(1)
+}
+
+func (c *durationColumn) Bind(position int, track tonearm.Track) {
+	c.duration.SetText(tidalapi.FormatDuration(track.Duration()))
+}
+
+func (c *durationColumn) Unbind() {
+	c.duration.SetText("")
+}
+
+func (c *durationColumn) Teardown() {
+}
+
+func (c *durationColumn) Widget() *gtk.Widget {
+	return &c.duration.Widget
+}
+
+func DurationColumn() Column {
+	return &durationColumn{}
 }

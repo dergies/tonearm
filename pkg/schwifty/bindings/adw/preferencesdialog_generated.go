@@ -12,14 +12,6 @@ import (
 
 type PreferencesDialog func() *adw.PreferencesDialog
 
-func (f PreferencesDialog) AddController(controller *gtk.EventController) PreferencesDialog {
-	return func() *adw.PreferencesDialog {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f PreferencesDialog) ConnectConstruct(cb func(*adw.PreferencesDialog)) PreferencesDialog {
 	return func() *adw.PreferencesDialog {
 		widget := f()
@@ -80,6 +72,16 @@ func (f PreferencesDialog) ConnectUnrealize(cb func(gtk.Widget)) PreferencesDial
 	return func() *adw.PreferencesDialog {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f PreferencesDialog) AddController(controller *gtk.EventController) PreferencesDialog {
+	return func() *adw.PreferencesDialog {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

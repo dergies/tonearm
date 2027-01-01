@@ -12,14 +12,6 @@ import (
 
 type ViewStack func() *adw.ViewStack
 
-func (f ViewStack) AddController(controller *gtk.EventController) ViewStack {
-	return func() *adw.ViewStack {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ViewStack) ConnectConstruct(cb func(*adw.ViewStack)) ViewStack {
 	return func() *adw.ViewStack {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ViewStack) ConnectUnrealize(cb func(gtk.Widget)) ViewStack {
 	return func() *adw.ViewStack {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ViewStack) AddController(controller *gtk.EventController) ViewStack {
+	return func() *adw.ViewStack {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

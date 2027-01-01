@@ -2,7 +2,7 @@ package tracklist_header
 
 import (
 	"codeberg.org/dergs/tonearm/internal/resources"
-	"codeberg.org/dergs/tonearm/internal/ui/components"
+	"codeberg.org/dergs/tonearm/internal/ui/helpers"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
@@ -17,7 +17,7 @@ func componentCover(cover tonearm.Cover) schwifty.AspectFrame {
 			PixelSize(146).
 			BindPaintable(coverState).
 			ConnectRealize(func(w gtk.Widget) {
-				components.RenderCover(cover, coverState)
+				helpers.RenderCover(cover, coverState, false)
 			}),
 	).CornerRadius(10).Overflow(gtk.OverflowHiddenValue).WithCSSClass("cover")
 }

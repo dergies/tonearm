@@ -71,8 +71,7 @@ func MyCollection() *router.Response {
 		return myCollectionErr(err)
 	}
 	trackList := tracklist.NewTrackList(
-		tracklist.CoverColumn, tracklist.TitleAlbumColumn,
-		tracklist.ArtistsColumn,
+		tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn),
 		tracklist.DurationColumn, tracklist.ControlsColumn,
 	)
 	trackList.SetClickHandler(func(_ tonearm.Track, position int) {

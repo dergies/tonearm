@@ -11,14 +11,6 @@ import (
 
 type Box func() *gtk.Box
 
-func (f Box) AddController(controller *gtk.EventController) Box {
-	return func() *gtk.Box {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Box) ConnectConstruct(cb func(*gtk.Box)) Box {
 	return func() *gtk.Box {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Box) ConnectUnrealize(cb func(gtk.Widget)) Box {
 	return func() *gtk.Box {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Box) AddController(controller *gtk.EventController) Box {
+	return func() *gtk.Box {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

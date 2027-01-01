@@ -1,4 +1,4 @@
-package components
+package helpers
 
 import (
 	"context"
@@ -24,7 +24,7 @@ var coverNotifyHandler = glib.NewCallback(new(func(mediaPtr uintptr, arg2 uintpt
 	callback.CallbackHandler[any](gtk.MediaFileNewFromInternalPtr(mediaPtr).Object, "notify::prepared", mediaPtr, arg2)
 }))
 
-func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable]) context.CancelFunc {
+func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable], staticOnly bool) context.CancelFunc {
 	ctx, cancel := context.WithCancel(context.Background())
 	setCover := func(image schwifty.Paintable) {
 		schwifty.OnMainThreadOncePure(func() {
@@ -49,7 +49,7 @@ func RenderCover(cover tonearm.Cover, target *state.State[schwifty.Paintable]) c
 			setCover(texture)
 		}
 
-		if !cover.HasAnimated() || ctx.Err() != nil {
+		if !cover.HasAnimated() || ctx.Err() != nil || staticOnly {
 			return
 		}
 

@@ -11,14 +11,6 @@ import (
 
 type Grid func() *gtk.Grid
 
-func (f Grid) AddController(controller *gtk.EventController) Grid {
-	return func() *gtk.Grid {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Grid) ConnectConstruct(cb func(*gtk.Grid)) Grid {
 	return func() *gtk.Grid {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Grid) ConnectUnrealize(cb func(gtk.Widget)) Grid {
 	return func() *gtk.Grid {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Grid) AddController(controller *gtk.EventController) Grid {
+	return func() *gtk.Grid {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

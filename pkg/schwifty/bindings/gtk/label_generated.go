@@ -11,14 +11,6 @@ import (
 
 type Label func() *gtk.Label
 
-func (f Label) AddController(controller *gtk.EventController) Label {
-	return func() *gtk.Label {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Label) ConnectConstruct(cb func(*gtk.Label)) Label {
 	return func() *gtk.Label {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Label) ConnectUnrealize(cb func(gtk.Widget)) Label {
 	return func() *gtk.Label {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Label) AddController(controller *gtk.EventController) Label {
+	return func() *gtk.Label {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

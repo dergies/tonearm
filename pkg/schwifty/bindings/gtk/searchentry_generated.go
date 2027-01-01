@@ -11,14 +11,6 @@ import (
 
 type SearchEntry func() *gtk.SearchEntry
 
-func (f SearchEntry) AddController(controller *gtk.EventController) SearchEntry {
-	return func() *gtk.SearchEntry {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f SearchEntry) ConnectConstruct(cb func(*gtk.SearchEntry)) SearchEntry {
 	return func() *gtk.SearchEntry {
 		widget := f()
@@ -79,6 +71,16 @@ func (f SearchEntry) ConnectUnrealize(cb func(gtk.Widget)) SearchEntry {
 	return func() *gtk.SearchEntry {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f SearchEntry) AddController(controller *gtk.EventController) SearchEntry {
+	return func() *gtk.SearchEntry {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

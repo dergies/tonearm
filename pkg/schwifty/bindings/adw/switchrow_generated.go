@@ -12,14 +12,6 @@ import (
 
 type SwitchRow func() *adw.SwitchRow
 
-func (f SwitchRow) AddController(controller *gtk.EventController) SwitchRow {
-	return func() *adw.SwitchRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f SwitchRow) ConnectConstruct(cb func(*adw.SwitchRow)) SwitchRow {
 	return func() *adw.SwitchRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f SwitchRow) ConnectUnrealize(cb func(gtk.Widget)) SwitchRow {
 	return func() *adw.SwitchRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f SwitchRow) AddController(controller *gtk.EventController) SwitchRow {
+	return func() *adw.SwitchRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

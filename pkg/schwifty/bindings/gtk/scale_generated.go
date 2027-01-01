@@ -11,14 +11,6 @@ import (
 
 type Scale func() *gtk.Scale
 
-func (f Scale) AddController(controller *gtk.EventController) Scale {
-	return func() *gtk.Scale {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Scale) ConnectConstruct(cb func(*gtk.Scale)) Scale {
 	return func() *gtk.Scale {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Scale) ConnectUnrealize(cb func(gtk.Widget)) Scale {
 	return func() *gtk.Scale {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Scale) AddController(controller *gtk.EventController) Scale {
+	return func() *gtk.Scale {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

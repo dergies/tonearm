@@ -21,7 +21,15 @@ var css string
 //go:embed template/state.go
 var state string
 
-var templateList = []string{
+//go:embed template/gobject.go
+var gobject string
+
+var templateLists = map[string][]string{
+	"gobject": []string{gobject},
+	"default": []string{gobject, template, css, state},
+}
+
+var templateList2 = []string{
 	template,
 	css,
 	state,
@@ -29,7 +37,7 @@ var templateList = []string{
 
 func main() {
 	if len(os.Args) < 3 {
-		fmt.Println("Usage: gen <type> <base_type> <package>")
+		fmt.Println("Usage: gen <type> <base_type> <package> <type>")
 		os.Exit(1)
 	}
 
@@ -39,14 +47,18 @@ func main() {
 	if len(os.Args) > 3 {
 		pkg = os.Args[3]
 	}
+	templateType := "default"
+	if len(os.Args) > 4 {
+		templateType = os.Args[4]
+	}
 
 	additionalImports := []string{}
 	if strings.Contains(baseType, "adw.") {
 		additionalImports = append(additionalImports, "\"codeberg.org/puregotk/puregotk/v4/adw\"")
 	}
 
-	parsedTemplates := make([]string, len(templateList))
-	for i, template := range templateList {
+	parsedTemplates := make([]string, len(templateLists[templateType]))
+	for i, template := range templateLists[templateType] {
 		parsedTemplates[i] = parseTemplate(template, typ, baseType)
 	}
 

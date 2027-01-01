@@ -146,6 +146,12 @@ func ShortcutController() gtkbindings.ShortcutController {
 	})
 }
 
+func SizeGroup(mode gtk.SizeGroupMode) gtkbindings.SizeGroup {
+	return managedObject("SizeGroup", func() *gtk.SizeGroup {
+		return gtk.NewSizeGroup(mode)
+	})
+}
+
 func ScrolledWindow() gtkbindings.ScrolledWindow {
 	return managedWidget("ScrolledWindow", func() *gtk.ScrolledWindow {
 		scrolledWindow := gtk.NewScrolledWindow()

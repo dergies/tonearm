@@ -12,14 +12,6 @@ import (
 
 type StatusPage func() *adw.StatusPage
 
-func (f StatusPage) AddController(controller *gtk.EventController) StatusPage {
-	return func() *adw.StatusPage {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f StatusPage) ConnectConstruct(cb func(*adw.StatusPage)) StatusPage {
 	return func() *adw.StatusPage {
 		widget := f()
@@ -80,6 +72,16 @@ func (f StatusPage) ConnectUnrealize(cb func(gtk.Widget)) StatusPage {
 	return func() *adw.StatusPage {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f StatusPage) AddController(controller *gtk.EventController) StatusPage {
+	return func() *adw.StatusPage {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

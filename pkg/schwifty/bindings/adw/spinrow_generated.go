@@ -12,14 +12,6 @@ import (
 
 type SpinRow func() *adw.SpinRow
 
-func (f SpinRow) AddController(controller *gtk.EventController) SpinRow {
-	return func() *adw.SpinRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f SpinRow) ConnectConstruct(cb func(*adw.SpinRow)) SpinRow {
 	return func() *adw.SpinRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f SpinRow) ConnectUnrealize(cb func(gtk.Widget)) SpinRow {
 	return func() *adw.SpinRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f SpinRow) AddController(controller *gtk.EventController) SpinRow {
+	return func() *adw.SpinRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

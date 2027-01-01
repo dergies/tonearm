@@ -70,7 +70,7 @@ func Tracks() *router.Response {
 		return tl.
 			HMargin(40).
 			VAlign(gtk.AlignStartValue)
-	}, tracklist.CoverColumn, tracklist.TitleAlbumColumn, tracklist.ArtistsColumn, tracklist.DurationColumn, tracklist.ControlsColumn)
+	}, tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn), tracklist.DurationColumn, tracklist.ControlsColumn)
 
 	playControlsMenu := gio.NewMenu()
 	queueAllItem := gio.NewMenuItem(gettext.Get("Add My Tracks to Queue"), "win.player.queue")

@@ -11,14 +11,6 @@ import (
 
 type Revealer func() *gtk.Revealer
 
-func (f Revealer) AddController(controller *gtk.EventController) Revealer {
-	return func() *gtk.Revealer {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Revealer) ConnectConstruct(cb func(*gtk.Revealer)) Revealer {
 	return func() *gtk.Revealer {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Revealer) ConnectUnrealize(cb func(gtk.Widget)) Revealer {
 	return func() *gtk.Revealer {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Revealer) AddController(controller *gtk.EventController) Revealer {
+	return func() *gtk.Revealer {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

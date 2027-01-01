@@ -12,14 +12,6 @@ import (
 
 type ActionRow func() *adw.ActionRow
 
-func (f ActionRow) AddController(controller *gtk.EventController) ActionRow {
-	return func() *adw.ActionRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ActionRow) ConnectConstruct(cb func(*adw.ActionRow)) ActionRow {
 	return func() *adw.ActionRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ActionRow) ConnectUnrealize(cb func(gtk.Widget)) ActionRow {
 	return func() *adw.ActionRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ActionRow) AddController(controller *gtk.EventController) ActionRow {
+	return func() *adw.ActionRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

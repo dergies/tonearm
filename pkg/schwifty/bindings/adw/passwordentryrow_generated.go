@@ -12,14 +12,6 @@ import (
 
 type PasswordEntryRow func() *adw.PasswordEntryRow
 
-func (f PasswordEntryRow) AddController(controller *gtk.EventController) PasswordEntryRow {
-	return func() *adw.PasswordEntryRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f PasswordEntryRow) ConnectConstruct(cb func(*adw.PasswordEntryRow)) PasswordEntryRow {
 	return func() *adw.PasswordEntryRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f PasswordEntryRow) ConnectUnrealize(cb func(gtk.Widget)) PasswordEntryRow
 	return func() *adw.PasswordEntryRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f PasswordEntryRow) AddController(controller *gtk.EventController) PasswordEntryRow {
+	return func() *adw.PasswordEntryRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

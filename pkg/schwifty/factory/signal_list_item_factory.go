@@ -16,6 +16,9 @@ var (
 	FactoryUnbindCallback = func(factory gtk.SignalListItemFactory, itemPtr uintptr) {
 		callback.CallbackHandler[any](factory.Object, "unbind", factory, gtk.ListItemNewFromInternalPtr(itemPtr))
 	}
+	FactoryTeardownCallback = func(factory gtk.SignalListItemFactory, itemPtr uintptr) {
+		callback.CallbackHandler[any](factory.Object, "teardown", factory, gtk.ListItemNewFromInternalPtr(itemPtr))
+	}
 )
 
 type SignalListItemFactory func() *gtk.SignalListItemFactory
@@ -36,6 +39,14 @@ func (f SignalListItemFactory) ConnectSetup(cb func(gtk.SignalListItemFactory, *
 	}
 }
 
+func (f SignalListItemFactory) ConnectTeardown(cb func(gtk.SignalListItemFactory, *gtk.ListItem)) SignalListItemFactory {
+	return func() *gtk.SignalListItemFactory {
+		factory := f()
+		callback.HandleCallback(factory.Object, "teardown", cb)
+		return factory
+	}
+}
+
 func (f SignalListItemFactory) ConnectUnbind(cb func(gtk.SignalListItemFactory, *gtk.ListItem)) SignalListItemFactory {
 	return func() *gtk.SignalListItemFactory {
 		factory := f()
@@ -50,6 +61,7 @@ func NewSignalListItemFactory() SignalListItemFactory {
 		factory.ConnectSetup(&FactorySetupCallback)
 		factory.ConnectBind(&FactoryBindCallback)
 		factory.ConnectUnbind(&FactoryUnbindCallback)
+		factory.ConnectTeardown(&FactoryTeardownCallback)
 		tracking.WatchDestruction("SignalListItemFactory", factory)
 		return factory
 	}

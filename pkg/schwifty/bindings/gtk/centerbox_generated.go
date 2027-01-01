@@ -11,14 +11,6 @@ import (
 
 type CenterBox func() *gtk.CenterBox
 
-func (f CenterBox) AddController(controller *gtk.EventController) CenterBox {
-	return func() *gtk.CenterBox {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f CenterBox) ConnectConstruct(cb func(*gtk.CenterBox)) CenterBox {
 	return func() *gtk.CenterBox {
 		widget := f()
@@ -79,6 +71,16 @@ func (f CenterBox) ConnectUnrealize(cb func(gtk.Widget)) CenterBox {
 	return func() *gtk.CenterBox {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f CenterBox) AddController(controller *gtk.EventController) CenterBox {
+	return func() *gtk.CenterBox {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

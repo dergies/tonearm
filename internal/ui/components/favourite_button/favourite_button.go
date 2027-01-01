@@ -12,14 +12,10 @@ import (
 	gtkbindings "codeberg.org/dergs/tonearm/pkg/schwifty/bindings/gtk"
 	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/utils/weak"
-	"codeberg.org/puregotk/puregotk/v4/adw"
 	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
 var logger = slog.With("module", "ui/components", "component", "FavouriteButton")
-var spinner = func() *gtk.Widget {
-	return &adw.NewSpinner().Widget
-}
 
 func FavouriteButton(favouriteCache state.FavouriteCache, resourceID string) gtkbindings.Button {
 	isFavourited := signals.NewStatefulSignal(false)
@@ -36,13 +32,13 @@ func FavouriteButton(favouriteCache state.FavouriteCache, resourceID string) gtk
 			isLoading.Set(true)
 			defer isLoading.Set(false)
 
-			loadingSubscription = isLoading.On(func(loading bool) bool {
+			loadingSubscription = isLoading.OnLazy(func(loading bool) bool {
 				schwifty.OnMainThreadOncePure(func() {
 					weakRef.Use(func(widget *gtk.Widget) {
 						b := gtk.ButtonNewFromInternalPtr(widget.Ptr)
 
 						if loading {
-							b.SetChild(spinner())
+							b.SetChild(Spinner().ToGTK())
 							b.RemoveCssClass("accent")
 						} else {
 							if isFavourited.CurrentValue() {

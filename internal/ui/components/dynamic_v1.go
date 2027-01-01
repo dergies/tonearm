@@ -111,8 +111,7 @@ func ForModule(module v1.Module) schwifty.BaseWidgetable {
 		return list.SetPageMargin(40)
 	case v1.ModuleTypeTrackList:
 		list := tracklist.NewTrackList(
-			tracklist.CoverColumn, tracklist.TitleAlbumColumn,
-			tracklist.ArtistsColumn,
+			tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn),
 			tracklist.DurationColumn, tracklist.ControlsColumn,
 		)
 		for _, item := range module.PagedList.Items {

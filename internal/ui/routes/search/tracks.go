@@ -32,7 +32,7 @@ func tracks(query string) *router.Response {
 
 	page, err := pages.NewPaginatedTracklistPage(paginator, func(tl *tracklist.TrackList) schwifty.BaseWidgetable {
 		return tl.HMargin(40).VAlign(gtk.AlignStartValue)
-	}, tracklist.CoverColumn, tracklist.TitleAlbumColumn, tracklist.ArtistsColumn, tracklist.DurationColumn, tracklist.ControlsColumn)
+	}, tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn), tracklist.DurationColumn, tracklist.ControlsColumn)
 
 	return &router.Response{
 		PageTitle: gettext.Get("Search"),

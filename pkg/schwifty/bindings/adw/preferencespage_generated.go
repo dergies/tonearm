@@ -12,14 +12,6 @@ import (
 
 type PreferencesPage func() *adw.PreferencesPage
 
-func (f PreferencesPage) AddController(controller *gtk.EventController) PreferencesPage {
-	return func() *adw.PreferencesPage {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f PreferencesPage) ConnectConstruct(cb func(*adw.PreferencesPage)) PreferencesPage {
 	return func() *adw.PreferencesPage {
 		widget := f()
@@ -80,6 +72,16 @@ func (f PreferencesPage) ConnectUnrealize(cb func(gtk.Widget)) PreferencesPage {
 	return func() *adw.PreferencesPage {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f PreferencesPage) AddController(controller *gtk.EventController) PreferencesPage {
+	return func() *adw.PreferencesPage {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

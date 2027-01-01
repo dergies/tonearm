@@ -12,14 +12,6 @@ import (
 
 type PreferencesGroup func() *adw.PreferencesGroup
 
-func (f PreferencesGroup) AddController(controller *gtk.EventController) PreferencesGroup {
-	return func() *adw.PreferencesGroup {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f PreferencesGroup) ConnectConstruct(cb func(*adw.PreferencesGroup)) PreferencesGroup {
 	return func() *adw.PreferencesGroup {
 		widget := f()
@@ -80,6 +72,16 @@ func (f PreferencesGroup) ConnectUnrealize(cb func(gtk.Widget)) PreferencesGroup
 	return func() *adw.PreferencesGroup {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f PreferencesGroup) AddController(controller *gtk.EventController) PreferencesGroup {
+	return func() *adw.PreferencesGroup {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

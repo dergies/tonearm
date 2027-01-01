@@ -11,14 +11,6 @@ import (
 
 type AspectFrame func() *gtk.AspectFrame
 
-func (f AspectFrame) AddController(controller *gtk.EventController) AspectFrame {
-	return func() *gtk.AspectFrame {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f AspectFrame) ConnectConstruct(cb func(*gtk.AspectFrame)) AspectFrame {
 	return func() *gtk.AspectFrame {
 		widget := f()
@@ -79,6 +71,16 @@ func (f AspectFrame) ConnectUnrealize(cb func(gtk.Widget)) AspectFrame {
 	return func() *gtk.AspectFrame {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f AspectFrame) AddController(controller *gtk.EventController) AspectFrame {
+	return func() *gtk.AspectFrame {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

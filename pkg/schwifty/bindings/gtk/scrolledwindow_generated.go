@@ -11,14 +11,6 @@ import (
 
 type ScrolledWindow func() *gtk.ScrolledWindow
 
-func (f ScrolledWindow) AddController(controller *gtk.EventController) ScrolledWindow {
-	return func() *gtk.ScrolledWindow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ScrolledWindow) ConnectConstruct(cb func(*gtk.ScrolledWindow)) ScrolledWindow {
 	return func() *gtk.ScrolledWindow {
 		widget := f()
@@ -79,6 +71,16 @@ func (f ScrolledWindow) ConnectUnrealize(cb func(gtk.Widget)) ScrolledWindow {
 	return func() *gtk.ScrolledWindow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ScrolledWindow) AddController(controller *gtk.EventController) ScrolledWindow {
+	return func() *gtk.ScrolledWindow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

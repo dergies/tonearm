@@ -12,14 +12,6 @@ import (
 
 type ClampScrollable func() *adw.ClampScrollable
 
-func (f ClampScrollable) AddController(controller *gtk.EventController) ClampScrollable {
-	return func() *adw.ClampScrollable {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ClampScrollable) ConnectConstruct(cb func(*adw.ClampScrollable)) ClampScrollable {
 	return func() *adw.ClampScrollable {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ClampScrollable) ConnectUnrealize(cb func(gtk.Widget)) ClampScrollable {
 	return func() *adw.ClampScrollable {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ClampScrollable) AddController(controller *gtk.EventController) ClampScrollable {
+	return func() *adw.ClampScrollable {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

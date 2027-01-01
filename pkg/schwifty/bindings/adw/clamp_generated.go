@@ -12,14 +12,6 @@ import (
 
 type Clamp func() *adw.Clamp
 
-func (f Clamp) AddController(controller *gtk.EventController) Clamp {
-	return func() *adw.Clamp {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Clamp) ConnectConstruct(cb func(*adw.Clamp)) Clamp {
 	return func() *adw.Clamp {
 		widget := f()
@@ -80,6 +72,16 @@ func (f Clamp) ConnectUnrealize(cb func(gtk.Widget)) Clamp {
 	return func() *adw.Clamp {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Clamp) AddController(controller *gtk.EventController) Clamp {
+	return func() *adw.Clamp {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

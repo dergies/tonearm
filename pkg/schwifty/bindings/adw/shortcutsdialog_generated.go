@@ -12,14 +12,6 @@ import (
 
 type ShortcutsDialog func() *adw.ShortcutsDialog
 
-func (f ShortcutsDialog) AddController(controller *gtk.EventController) ShortcutsDialog {
-	return func() *adw.ShortcutsDialog {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ShortcutsDialog) ConnectConstruct(cb func(*adw.ShortcutsDialog)) ShortcutsDialog {
 	return func() *adw.ShortcutsDialog {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ShortcutsDialog) ConnectUnrealize(cb func(gtk.Widget)) ShortcutsDialog {
 	return func() *adw.ShortcutsDialog {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ShortcutsDialog) AddController(controller *gtk.EventController) ShortcutsDialog {
+	return func() *adw.ShortcutsDialog {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

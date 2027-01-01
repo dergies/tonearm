@@ -12,14 +12,6 @@ import (
 
 type ButtonRow func() *adw.ButtonRow
 
-func (f ButtonRow) AddController(controller *gtk.EventController) ButtonRow {
-	return func() *adw.ButtonRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ButtonRow) ConnectConstruct(cb func(*adw.ButtonRow)) ButtonRow {
 	return func() *adw.ButtonRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ButtonRow) ConnectUnrealize(cb func(gtk.Widget)) ButtonRow {
 	return func() *adw.ButtonRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ButtonRow) AddController(controller *gtk.EventController) ButtonRow {
+	return func() *adw.ButtonRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

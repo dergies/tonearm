@@ -11,14 +11,6 @@ import (
 
 type Picture func() *gtk.Picture
 
-func (f Picture) AddController(controller *gtk.EventController) Picture {
-	return func() *gtk.Picture {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Picture) ConnectConstruct(cb func(*gtk.Picture)) Picture {
 	return func() *gtk.Picture {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Picture) ConnectUnrealize(cb func(gtk.Widget)) Picture {
 	return func() *gtk.Picture {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Picture) AddController(controller *gtk.EventController) Picture {
+	return func() *gtk.Picture {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

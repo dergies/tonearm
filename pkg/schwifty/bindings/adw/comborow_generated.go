@@ -12,14 +12,6 @@ import (
 
 type ComboRow func() *adw.ComboRow
 
-func (f ComboRow) AddController(controller *gtk.EventController) ComboRow {
-	return func() *adw.ComboRow {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f ComboRow) ConnectConstruct(cb func(*adw.ComboRow)) ComboRow {
 	return func() *adw.ComboRow {
 		widget := f()
@@ -80,6 +72,16 @@ func (f ComboRow) ConnectUnrealize(cb func(gtk.Widget)) ComboRow {
 	return func() *adw.ComboRow {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f ComboRow) AddController(controller *gtk.EventController) ComboRow {
+	return func() *adw.ComboRow {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

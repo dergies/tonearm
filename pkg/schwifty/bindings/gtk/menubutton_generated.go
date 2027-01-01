@@ -11,14 +11,6 @@ import (
 
 type MenuButton func() *gtk.MenuButton
 
-func (f MenuButton) AddController(controller *gtk.EventController) MenuButton {
-	return func() *gtk.MenuButton {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f MenuButton) ConnectConstruct(cb func(*gtk.MenuButton)) MenuButton {
 	return func() *gtk.MenuButton {
 		widget := f()
@@ -79,6 +71,16 @@ func (f MenuButton) ConnectUnrealize(cb func(gtk.Widget)) MenuButton {
 	return func() *gtk.MenuButton {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f MenuButton) AddController(controller *gtk.EventController) MenuButton {
+	return func() *gtk.MenuButton {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

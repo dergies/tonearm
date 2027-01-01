@@ -11,14 +11,6 @@ import (
 
 type Overlay func() *gtk.Overlay
 
-func (f Overlay) AddController(controller *gtk.EventController) Overlay {
-	return func() *gtk.Overlay {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f Overlay) ConnectConstruct(cb func(*gtk.Overlay)) Overlay {
 	return func() *gtk.Overlay {
 		widget := f()
@@ -79,6 +71,16 @@ func (f Overlay) ConnectUnrealize(cb func(gtk.Widget)) Overlay {
 	return func() *gtk.Overlay {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f Overlay) AddController(controller *gtk.EventController) Overlay {
+	return func() *gtk.Overlay {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

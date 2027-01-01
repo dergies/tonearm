@@ -12,14 +12,6 @@ import (
 
 type WindowTitle func() *adw.WindowTitle
 
-func (f WindowTitle) AddController(controller *gtk.EventController) WindowTitle {
-	return func() *adw.WindowTitle {
-		widget := f()
-		widget.AddController(controller)
-		return widget
-	}
-}
-
 func (f WindowTitle) ConnectConstruct(cb func(*adw.WindowTitle)) WindowTitle {
 	return func() *adw.WindowTitle {
 		widget := f()
@@ -80,6 +72,16 @@ func (f WindowTitle) ConnectUnrealize(cb func(gtk.Widget)) WindowTitle {
 	return func() *adw.WindowTitle {
 		widget := f()
 		callback.HandleCallback(widget.Object, "unrealize", cb)
+		return widget
+	}
+}
+
+
+
+func (f WindowTitle) AddController(controller *gtk.EventController) WindowTitle {
+	return func() *adw.WindowTitle {
+		widget := f()
+		widget.AddController(controller)
 		return widget
 	}
 }

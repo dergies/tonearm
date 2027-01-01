@@ -3,16 +3,13 @@ package queue
 import (
 	"slices"
 
-	"codeberg.org/dergs/tonearm/internal/gettext"
 	"codeberg.org/dergs/tonearm/internal/player"
 	"codeberg.org/dergs/tonearm/internal/player/playqueue"
 	"codeberg.org/dergs/tonearm/internal/signals"
 	"codeberg.org/dergs/tonearm/internal/ui/components/tracklist"
 	"codeberg.org/dergs/tonearm/pkg/schwifty"
 	"codeberg.org/dergs/tonearm/pkg/schwifty/state"
-	. "codeberg.org/dergs/tonearm/pkg/schwifty/syntax"
 	"codeberg.org/dergs/tonearm/pkg/tonearm"
-	"codeberg.org/puregotk/puregotk/v4/gtk"
 )
 
 var (
@@ -45,17 +42,7 @@ func init() {
 func makeQueueTracklist(q playqueue.Queue, queueState *state.State[[]tonearm.Track]) *tracklist.TrackList {
 	trackList := tracklist.NewTrackList(
 		tracklist.CoverColumn, tracklist.TitleAlbumColumn,
-		tracklist.CustomWidgetButtonColumn(func(_ string, position int, _ int32) *gtk.Widget {
-			return Button().
-				TooltipText(gettext.Get("Remove Track from Queue")).
-				IconName("user-trash-symbolic").
-				WithCSSClass("flat").
-				MarginEnd(10).
-				ConnectClicked(func(b gtk.Button) {
-					go q.RemoveAt(position)
-				}).
-				ToGTK()
-		}),
+		QueueColumn(q),
 	)
 
 	trackList.SetClickHandler(func(track tonearm.Track, position int) {
