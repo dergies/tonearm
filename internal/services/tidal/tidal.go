@@ -26,7 +26,7 @@ func init() {
 	injector.DeferredSingleton(func() *tidalapi.TidalAPI {
 		countryCode, err := tidalapi.FetchCountryCode()
 		if err != nil {
-			slog.Error("Failed to fetch country code, defaulting to WW", err)
+			slog.Error("Failed to fetch country code, defaulting to WW", "error", err)
 			countryCode = "WW"
 		}
 		slog.Info("Discovered country code", "countryCode", countryCode)

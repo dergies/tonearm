@@ -14,37 +14,48 @@ import (
 )
 
 func TopHits(searchResults *modelopenapi.SearchResult) schwifty.Box {
-	artistList := horizontal_list.NewHorizontalList(gettext.Get("Artists")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/artists")
-	for _, artist := range searchResults.Included.Artists(searchResults.Data[0].Relationships.TopHits.Data...) {
-		artistList.Append(media_card.NewArtist(openapi.NewArtistInfo(artist)))
+	var topElements []any
+
+	if artists := searchResults.Included.Artists(searchResults.Data[0].Relationships.TopHits.Data...); len(artists) > 0 {
+		artistList := horizontal_list.NewHorizontalList(gettext.Get("Artists")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/artists")
+		for _, artist := range artists {
+			artistList.Append(media_card.NewArtist(openapi.NewArtistInfo(artist)))
+		}
+		topElements = append(topElements, artistList)
 	}
 
-	trackList := tracklist.NewTrackList(
-		tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn),
-		tracklist.DurationColumn, tracklist.ControlsColumn,
-	)
-	for _, track := range searchResults.Included.Tracks(searchResults.Data[0].Relationships.TopHits.Data...) {
-		trackList.AddTrack(openapi.NewTrack(track))
+	if albums := searchResults.Included.Albums(searchResults.Data[0].Relationships.TopHits.Data...); len(albums) > 0 {
+		albumList := horizontal_list.NewHorizontalList(gettext.Get("Albums")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/albums")
+		for _, album := range albums {
+			albumList.Append(media_card.NewAlbum(openapi.NewAlbum(album)))
+		}
+		topElements = append(topElements, albumList)
 	}
 
-	albumList := horizontal_list.NewHorizontalList(gettext.Get("Albums")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/albums")
-	for _, album := range searchResults.Included.Albums(searchResults.Data[0].Relationships.TopHits.Data...) {
-		albumList.Append(media_card.NewAlbum(openapi.NewAlbum(album)))
+	if playlists := searchResults.Included.Playlists(searchResults.Data[0].Relationships.TopHits.Data...); len(playlists) > 0 {
+		playlistList := horizontal_list.NewHorizontalList(gettext.Get("Playlists")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/playlists")
+		for _, playlist := range playlists {
+			playlistList.Append(media_card.NewPlaylist(openapi.NewPlaylist(playlist)))
+		}
+		topElements = append(topElements, playlistList)
 	}
 
-	playlistList := horizontal_list.NewHorizontalList(gettext.Get("Playlists")).SetPageMargin(40).SetViewAllRoute("search/" + searchResults.Data[0].ID + "/playlists")
-	for _, playlist := range searchResults.Included.Playlists(searchResults.Data[0].Relationships.TopHits.Data...) {
-		playlistList.Append(media_card.NewPlaylist(openapi.NewPlaylist(playlist)))
-	}
-
-	return VStack(
-		artistList,
-		albumList,
-		playlistList,
-		VStack(
+	if tracks := searchResults.Included.Tracks(searchResults.Data[0].Relationships.TopHits.Data...); len(tracks) > 0 {
+		trackList := tracklist.NewTrackList(
+			tracklist.CoverColumn, tracklist.GroupColumn(tracklist.TitleAlbumColumn, tracklist.ArtistsColumn),
+			tracklist.DurationColumn, tracklist.ControlsColumn,
+		)
+		for _, track := range tracks {
+			trackList.AddTrack(openapi.NewTrack(track))
+		}
+		topElements = append(topElements, VStack(
 			components.NewRowTitle().SetTitle(gettext.Get("Tracks")).SetViewAllRoute("search/"+searchResults.Data[0].ID+"/tracks"),
 			trackList,
-		).HMargin(40),
-		Spacer(),
+		).HMargin(40))
+	}
+	topElements = append(topElements, Spacer())
+
+	return VStack(
+		topElements...,
 	).Spacing(25).VMargin(20).VAlign(gtk.AlignStartValue)
 }

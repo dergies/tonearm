@@ -39,20 +39,20 @@ func (scrobbler *ListenBrainzScrobblerType) Scrobble(event *ScrobbleEvent) {
 func (*ListenBrainzScrobblerType) makeRequest(reqBody listenBrainzRequest) {
 	encoded, err := json.Marshal(reqBody)
 	if err != nil {
-		logger.Error("failed to marshal request body", err)
+		logger.Error("failed to marshal request body", "error", err)
 		return
 	}
 
 	req, err := http.NewRequest("POST", settings.Scrobbling().ListenBrainzUrl()+"/1/submit-listens", bytes.NewBuffer(encoded))
 	if err != nil {
-		logger.Error("failed to create request to listenbrainz", err)
+		logger.Error("failed to create request to listenbrainz", "error", err)
 		return
 	}
 	req.Header.Set("Authorization", "Token "+settings.Scrobbling().ListenBrainzToken())
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		logger.Error("failed to send request to listenbrainz", err)
+		logger.Error("failed to send request to listenbrainz", "error", err)
 		return
 	}
 	defer resp.Body.Close()
@@ -60,7 +60,7 @@ func (*ListenBrainzScrobblerType) makeRequest(reqBody listenBrainzRequest) {
 	if resp.StatusCode != http.StatusOK {
 		body, err := io.ReadAll(resp.Body)
 		if err != nil {
-			logger.Error("failed to read response body", err)
+			logger.Error("failed to read response body", "error", err)
 			return
 		}
 		logger.Error("listenbrainz returned non-200 status code", "status", resp.StatusCode, "body", string(body))

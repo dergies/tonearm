@@ -90,7 +90,7 @@ func favouriteButton() schwifty.Button {
 
 		favourites, err := appState.TracksCache.Get()
 		if err != nil {
-			logger.Error("error while fetching favourites", err)
+			logger.Error("error while fetching favourites", "error", err)
 			return signals.Continue
 		}
 

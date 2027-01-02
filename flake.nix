@@ -50,7 +50,7 @@
                 appstream
                 gettext
                 delve
-                go_1_26
+                go_1_27
                 gopls
                 gtk4
                 librsvg
@@ -79,11 +79,11 @@
           }
         );
 
-        packages.tonearm = pkgs.buildGoModule.override { go = pkgs.go_1_26; } (finalAttrs: {
+        packages.tonearm = pkgs.buildGoModule(finalAttrs: {
           pname = "tonearm";
           version = "1.5.1";
           src = pkgs.lib.cleanSource ./.;
-          vendorHash = "sha256-pa0C0zMaKIa1wK49JIxHyfE1rbzzBB3yn44swlrR4HY=";
+          vendorHash = "sha256-7ryuLdflvbj3kYGKjvbdkJIKGDmwMgfKPEggBF4tfGg=";
 
           ldflags = [
             "-X \"codeberg.org/dergs/tonearm/internal/ui.Commit=${(if (self ? rev) then self.rev else "")}\""
