@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2027-01-02 18:30+0100\n"
-"PO-Revision-Date: 2027-01-01 14:40+0000\n"
+"PO-Revision-Date: 2027-01-02 17:47+0000\n"
 "Last-Translator: NilaTheDragon <nilathedragon@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/tonearm/"
 "tonearm/de/>\n"
@@ -262,7 +262,7 @@ msgid "Disable Shuffle"
 msgstr "Zufallswiedergabe Deaktivieren"
 
 msgid "Discord Rich Presence"
-msgstr ""
+msgstr "Discord Rich Presence"
 
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
@@ -326,13 +326,13 @@ msgid "Images"
 msgstr "Bilder"
 
 msgid "Integrations"
-msgstr ""
+msgstr "Integrationen"
 
 msgid "Internal Error"
 msgstr "Interner Fehler"
 
 msgid "Keep the computer awake while music is playing"
-msgstr ""
+msgstr "Den Computer wach halten, wenn Musik abgespielt wird"
 
 msgid "Keyboard Shortcuts"
 msgstr "Tastaturkurzbefehle"
@@ -540,7 +540,7 @@ msgid "Playing From"
 msgstr "Abgespielt aus"
 
 msgid "Playing music"
-msgstr ""
+msgstr "Spielt Musik ab"
 
 msgid "Playlist"
 msgstr "Playlist"
@@ -561,7 +561,7 @@ msgid "Preferred Replay Gain"
 msgstr "Bevorzugter ReplayGain"
 
 msgid "Prevent Suspend During Playback"
-msgstr ""
+msgstr "Ruhezustand während der Wiedergabe verhindern"
 
 msgid "Previous"
 msgstr "Vorheriger Titel"
@@ -631,6 +631,7 @@ msgstr "Symbol in der Menuleiste anzeigen"
 
 msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
+"Zeige den aktuellen Song und Wiedergabestatus auf deinem Discord Profil an"
 
 msgid "Shuffle Album"
 msgstr "Album im Zufallsmodus abspielen"
@@ -719,12 +720,14 @@ msgid ""
 "Tonearm showing the album page, while displaying the lyrics of the current "
 "song"
 msgstr ""
+"Tonearm zeigt die Albumseite, während der Songtext des aktuellen Songs "
+"angezeigt wird"
 
 msgid "Tonearm showing the explore page"
 msgstr "Tonearm zeigt die Entdecken Seite"
 
 msgid "Tonearm showing the search page"
-msgstr ""
+msgstr "Tonearm zeigt die Suche"
 
 msgid "Track"
 msgstr "Titel"
