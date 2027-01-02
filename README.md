@@ -103,13 +103,18 @@ You can bring Tonearm to even more people by helping us translate it into their 
 
 ## Screenshots
 <details>
+  <summary>Album + Lyrics</summary>
+  <img src=".forgejo/images/album_lyrics.png" alt="Screenshot of the album page and lyrics">
+</details>
+
+<details>
   <summary>Explore Page</summary>
   <img src=".forgejo/images/explore.png" alt="Screenshot of the explore page">
 </details>
 
 <details>
-  <summary>Search + Lyrics</summary>
-  <img src=".forgejo/images/search_lyrics.png" alt="Screenshot of the search page and lyrics">
+  <summary>Search</summary>
+  <img src=".forgejo/images/search.png" alt="Screenshot of the search page">
 </details>
 
 ## Acknowledgements
