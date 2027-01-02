@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: 2026-08-09 21:25+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/tonearm/"
@@ -260,6 +260,9 @@ msgstr "Desactivar repetición"
 msgid "Disable Shuffle"
 msgstr "Desactivar modo aleatorio"
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -319,8 +322,14 @@ msgstr "Inicio"
 msgid "Images"
 msgstr "Imágenes"
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
 msgstr "Error interno"
+
+msgid "Keep the computer awake while music is playing"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "Atajos de teclado"
@@ -526,6 +535,9 @@ msgstr "Reproductor"
 msgid "Playing From"
 msgstr "Reproduciendo desde"
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Lista de reproducción"
 
@@ -543,6 +555,9 @@ msgstr "Preferencias"
 
 msgid "Preferred Replay Gain"
 msgstr "Ganancia de reproducción preferida"
+
+msgid "Prevent Suspend During Playback"
+msgstr ""
 
 msgid "Previous"
 msgstr "Anterior"
@@ -608,6 +623,9 @@ msgid "Set the same volume for all tracks"
 msgstr "Igualar volumen para todas las canciones"
 
 msgid "Show System Tray Icon"
+msgstr ""
+
+msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
 
 msgid "Shuffle Album"
@@ -692,12 +710,15 @@ msgstr "Mostrar/ocultar panel lateral"
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr ""
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr ""
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
 
 msgid "Track"

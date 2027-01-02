@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish <https://translate.codeberg.org/projects/tonearm/"
@@ -245,6 +245,9 @@ msgstr ""
 msgid "Disable Shuffle"
 msgstr ""
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -304,7 +307,13 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
+msgstr ""
+
+msgid "Keep the computer awake while music is playing"
 msgstr ""
 
 msgid "Keyboard Shortcuts"
@@ -502,6 +511,9 @@ msgstr ""
 msgid "Playing From"
 msgstr ""
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr ""
 
@@ -518,6 +530,9 @@ msgid "Preferences"
 msgstr ""
 
 msgid "Preferred Replay Gain"
+msgstr ""
+
+msgid "Prevent Suspend During Playback"
 msgstr ""
 
 msgid "Previous"
@@ -584,6 +599,9 @@ msgid "Set the same volume for all tracks"
 msgstr ""
 
 msgid "Show System Tray Icon"
+msgstr ""
+
+msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
 
 msgid "Shuffle Album"
@@ -660,12 +678,15 @@ msgstr ""
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr ""
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr ""
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
 
 msgid "Track"

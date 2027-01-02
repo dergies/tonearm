@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.4.2-21-g67c07b4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: 2026-10-24 20:27+0000\n"
 "Last-Translator: Sietse <sietse@noreply.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/tonearm/"
@@ -256,6 +256,9 @@ msgstr "Zet Herhalen uit"
 msgid "Disable Shuffle"
 msgstr "Zet husselen uit"
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -319,8 +322,14 @@ msgstr "Overzicht"
 msgid "Images"
 msgstr "Afbeeldingen"
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
 msgstr "Interne foutmelding"
+
+msgid "Keep the computer awake while music is playing"
+msgstr ""
 
 #, fuzzy
 msgid "Keyboard Shortcuts"
@@ -526,6 +535,9 @@ msgstr "Speler"
 msgid "Playing From"
 msgstr "Speelt Vanaf"
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Afspeellijst"
 
@@ -543,6 +555,9 @@ msgstr "Voorkeuren"
 
 msgid "Preferred Replay Gain"
 msgstr "Voorgekeurde Replay Gain"
+
+msgid "Prevent Suspend During Playback"
+msgstr ""
 
 msgid "Previous"
 msgstr "Vorige"
@@ -608,6 +623,9 @@ msgid "Set the same volume for all tracks"
 msgstr "Zet het volume gelijk voor alle nummers"
 
 msgid "Show System Tray Icon"
+msgstr ""
+
+msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
 
 msgid "Shuffle Album"
@@ -694,12 +712,15 @@ msgstr "Zijbalk wel-/niet-laten zien"
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr ""
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr ""
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
 
 msgid "Track"
