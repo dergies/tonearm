@@ -81,7 +81,7 @@
 
         packages.tonearm = pkgs.buildGoModule(finalAttrs: {
           pname = "tonearm";
-          version = "1.5.1";
+          version = "1.6.0";
           src = pkgs.lib.cleanSource ./.;
           vendorHash = "sha256-7ryuLdflvbj3kYGKjvbdkJIKGDmwMgfKPEggBF4tfGg=";
 
