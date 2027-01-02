@@ -47,6 +47,39 @@
   <url type="contact">https://matrix.to/#/#tonearm:derg.social</url>
 
   <releases>
+      <release version="1.6.0" date="2027-01-02">
+          <url type="details">https://codeberg.org/dergs/Tonearm/releases/tag/v1.6.0</url>
+          <description>
+              <p>Bug Fixes:</p>
+              <ul>
+                  <li>Fixed a crash when skipping past the end of the queue</li>
+                  <li>Fixed a crash when starting a new tracklist with repeat enabled</li>
+                  <li>Fixed a crash when artwork was unavailable</li>
+                  <li>Fixed a bug where static covers would sometimes fail to appear</li>
+                  <li>Fixed animated covers not loading in Flatpak</li>
+                  <li>Fixed authentication issues after waking the computer from sleep</li>
+                  <li>Fixed Last.fm sign-in following an upstream API change</li>
+                  <li>Fixed a bug where additional content would fail to load on larger screens</li>
+                  <li>Fixed an issue where the application icon could render incorrectly on Qt-based desktops</li>
+                  <li>Fixed numerous memory leaks throughout the application</li>
+              </ul>
+              <p>Improvements:</p>
+              <ul>
+                  <li>Added Discord Rich Presence support</li>
+                  <li>Added an optional system tray icon with monochrome and full-color variants</li>
+                  <li>Added an option to prevent the computer from sleeping during playback</li>
+                  <li>Reworked tracklists to improve scrolling performance and reduce memory usage</li>
+                  <li>Playing a track from My Tracks now continues playback through the rest of your collection</li>
+                  <li>Added an indicator for unread feed entries</li>
+                  <li>The volume icon now reflects the current volume level</li>
+                  <li>Volume can now be adjusted by scrolling over the volume slider</li>
+                  <li>Added support for album cards and external links on the Explore page</li>
+                  <li>Empty sections are now hidden from search results</li>
+                  <li>Added partial Dutch translations</li>
+                  <li>Updated Estonian, French, German, Polish and Russian translations</li>
+              </ul>
+          </description>
+      </release>
     <release version="1.5.1" date="2026-09-24">
         <url type="details">https://codeberg.org/dergs/Tonearm/releases/tag/v1.5.1</url>
         <description>
