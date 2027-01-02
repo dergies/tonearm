@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.1.0-99-ga37b2fb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: 2026-02-12 16:42+0000\n"
 "Last-Translator: Poesty Li <poesty7450@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
@@ -248,6 +248,9 @@ msgstr ""
 msgid "Disable Shuffle"
 msgstr ""
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -307,8 +310,14 @@ msgstr "主页"
 msgid "Images"
 msgstr "图像"
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
 msgstr "内部错误"
+
+msgid "Keep the computer awake while music is playing"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
@@ -510,6 +519,9 @@ msgstr "播放器"
 msgid "Playing From"
 msgstr "播放来源"
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr "播放列表"
 
@@ -526,6 +538,9 @@ msgid "Preferences"
 msgstr "首选项"
 
 msgid "Preferred Replay Gain"
+msgstr ""
+
+msgid "Prevent Suspend During Playback"
 msgstr ""
 
 msgid "Previous"
@@ -592,6 +607,9 @@ msgid "Set the same volume for all tracks"
 msgstr ""
 
 msgid "Show System Tray Icon"
+msgstr ""
+
+msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
 
 msgid "Shuffle Album"
@@ -668,12 +686,15 @@ msgstr "切换侧边栏"
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr ""
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr ""
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
 
 msgid "Track"

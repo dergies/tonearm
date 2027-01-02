@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.3.1-38-gf3ed956\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: 2026-03-19 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Catalan <https://translate.codeberg.org/projects/tonearm/"
@@ -260,6 +260,9 @@ msgstr "Desactiva la repetició"
 msgid "Disable Shuffle"
 msgstr "Desactiva el mode aleatori"
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -319,8 +322,14 @@ msgstr "Inici"
 msgid "Images"
 msgstr "Imatges"
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
 msgstr "Error intern"
+
+msgid "Keep the computer awake while music is playing"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "Dreceres de teclat"
@@ -525,6 +534,9 @@ msgstr "Reproductor"
 msgid "Playing From"
 msgstr "S'està reproduint des de"
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Llista de reproducció"
 
@@ -542,6 +554,9 @@ msgstr "Preferències"
 
 msgid "Preferred Replay Gain"
 msgstr "Guany de reproducció preferit"
+
+msgid "Prevent Suspend During Playback"
+msgstr ""
 
 msgid "Previous"
 msgstr "Anterior"
@@ -608,6 +623,9 @@ msgid "Set the same volume for all tracks"
 msgstr "Estableix el mateix volum per a totes les pistes"
 
 msgid "Show System Tray Icon"
+msgstr ""
+
+msgid "Show your current track and playback status on your Discord profile"
 msgstr ""
 
 msgid "Shuffle Album"
@@ -686,12 +704,15 @@ msgstr "Mostra/amaga el panell lateral"
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr ""
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr ""
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
 
 msgid "Track"

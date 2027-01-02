@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.0-12-g1ce38cd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:49+0100\n"
+"POT-Creation-Date: 2027-01-02 18:30+0100\n"
 "PO-Revision-Date: 2026-12-31 03:49+0000\n"
 "Last-Translator: drafolin <drafolin@noreply.codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/tonearm/"
@@ -269,6 +269,9 @@ msgstr "Désactiver le mode répétition"
 msgid "Disable Shuffle"
 msgstr "Désactiver la lecture aléatoire"
 
+msgid "Discord Rich Presence"
+msgstr ""
+
 msgid ""
 "Don't have a TIDAL account? You can still try the app and enjoy song "
 "previews of up to 30 seconds to see if it's for you."
@@ -330,8 +333,14 @@ msgstr "Accueil"
 msgid "Images"
 msgstr "Images"
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal Error"
 msgstr "Erreur interne"
+
+msgid "Keep the computer awake while music is playing"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis claviers"
@@ -538,6 +547,9 @@ msgstr "Lecteur"
 msgid "Playing From"
 msgstr "Lecture depuis"
 
+msgid "Playing music"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Liste de lecture"
 
@@ -555,6 +567,9 @@ msgstr "Préférences"
 
 msgid "Preferred Replay Gain"
 msgstr "Préférence de gain de volume"
+
+msgid "Prevent Suspend During Playback"
+msgstr ""
 
 msgid "Previous"
 msgstr "Précédent"
@@ -621,6 +636,9 @@ msgstr "Jouer tous les morceaux avec le même volume"
 
 msgid "Show System Tray Icon"
 msgstr "Montrer l’icône de statut"
+
+msgid "Show your current track and playback status on your Discord profile"
+msgstr ""
 
 msgid "Shuffle Album"
 msgstr "Jouer l'album en mode aléatoire"
@@ -704,15 +722,16 @@ msgstr "Afficher/Masquer le panneau latéral"
 msgid "Tonearm displaying the public, unauthenticated home page"
 msgstr "Tonearm affichant la page d'accueil publique, non authentifiée"
 
+msgid ""
+"Tonearm showing the album page, while displaying the lyrics of the current "
+"song"
+msgstr ""
+
 msgid "Tonearm showing the explore page"
 msgstr "Tonarm affichant la page d'exploration"
 
-msgid ""
-"Tonearm showing the search page, while displaying the lyrics of the current "
-"song"
+msgid "Tonearm showing the search page"
 msgstr ""
-"Tonearm affichant la page de recherche, tout en montrant les paroles de la "
-"musique actuelle"
 
 msgid "Track"
 msgstr "Morceau"
@@ -794,6 +813,13 @@ msgstr ""
 
 msgid "translator-credits"
 msgstr "Dråfølin Nattfløyen https://github.com/drafolin"
+
+#~ msgid ""
+#~ "Tonearm showing the search page, while displaying the lyrics of the "
+#~ "current song"
+#~ msgstr ""
+#~ "Tonearm affichant la page de recherche, tout en montrant les paroles de "
+#~ "la musique actuelle"
 
 #~ msgid "Logged in to Last.fm as %s"
 #~ msgstr "Connecté à Last.fm en tant que %s"
