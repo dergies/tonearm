@@ -13,6 +13,7 @@
       <li>Gapless playback</li>
       <li>MPRIS integration</li>
       <li>Scrobbling to ListenBrainz and Last.fm</li>
+      <li>Discord Rich Presence</li>
     </ul>
     <p>
     Don't have a TIDAL account? You can still try the app and enjoy song previews of up to 30 seconds to see if it's for you.
@@ -43,7 +44,7 @@
   <url type="homepage">https://dergs.dev/projects/tonearm</url>
   <url type="bugtracker">https://codeberg.org/dergs/Tonearm/issues</url>
   <url type="vcs-browser">https://codeberg.org/dergs/Tonearm</url>
-  <url type="contact">https://matrix.to/#/%23tonearm:derg.social</url>
+  <url type="contact">https://matrix.to/#/#tonearm:derg.social</url>
 
   <releases>
     <release version="1.5.1" date="2026-09-24">
@@ -297,19 +298,25 @@
     <screenshot type="default">
       <caption>Tonearm displaying the public, unauthenticated home page</caption>
       <image>
-      https://codeberg.org/dergs/Tonearm/raw/commit/55e9b066a70bceba923991fff38af8724c97cbf4/.codeberg/images/home.png
+      https://codeberg.org/dergs/Tonearm/raw/commit/35111bd26f7551b670df38ab7d235ad8d1f2c770/.forgejo/images/home.png
       </image>
     </screenshot>
     <screenshot>
       <caption>Tonearm showing the explore page</caption>
       <image>
-      https://codeberg.org/dergs/Tonearm/raw/commit/55e9b066a70bceba923991fff38af8724c97cbf4/.codeberg/images/explore.png
+      https://codeberg.org/dergs/Tonearm/raw/commit/35111bd26f7551b670df38ab7d235ad8d1f2c770/.forgejo/images/explore.png
       </image>
     </screenshot>
     <screenshot>
-      <caption>Tonearm showing the search page, while displaying the lyrics of the current song</caption>
+      <caption>Tonearm showing the album page, while displaying the lyrics of the current song</caption>
       <image>
-      https://codeberg.org/dergs/Tonearm/raw/commit/55e9b066a70bceba923991fff38af8724c97cbf4/.codeberg/images/search_lyrics.png
+      https://codeberg.org/dergs/Tonearm/raw/commit/35111bd26f7551b670df38ab7d235ad8d1f2c770/.forgejo/images/album_lyrics.png
+      </image>
+    </screenshot>
+    <screenshot>
+      <caption>Tonearm showing the search page</caption>
+      <image>
+      https://codeberg.org/dergs/Tonearm/raw/commit/35111bd26f7551b670df38ab7d235ad8d1f2c770/.forgejo/images/search.png
       </image>
     </screenshot>
   </screenshots>
